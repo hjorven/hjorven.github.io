@@ -3,7 +3,8 @@
 Build script for hjorven portfolio.
 Copies only necessary website files to dist/ for Cloudflare Workers deployment.
 Excludes git metadata, readme, tools, etc.
-Updates absolute URLs from hjorven.github.io to portfolio.jorven.de
+SEO-Metadaten werden auf portfolio.jorven.de aktualisiert.
+Link-Ersetzung ist selektiv: nur SEO-Tags, alle anderen Links bleiben erhalten.
 """
 
 import os
@@ -23,16 +24,16 @@ EXCLUDE = {
     "docs", "supabase", "test-results", "skripte",
 }
 
-# URL replacements - change absolute GitHub links to relative paths
-URL_PATTERNS = [
-    (r'href="https://hjorven\.github\.io/', 'href="/'),
-    (r'href="https://hjorven\.github\.io/', 'href="/'),
-    (r'src="https://hjorven\.github\.io/', 'src="/'),
-    (r'action="https://hjorven\.github\.io/', 'action="/'),
-    (r'content="https://hjorven\.github\.io/', 'content="/'),
-    (r'property="og:url" content="https://hjorven\.github\.io/', 'property="og:url" content="/'),
-    (r'property="twitter:image" content="https://hjorven\.github\.io/', 'property="twitter:image" content="/'),
-    (r'og:image" content="https://hjorven\.github\.io/', 'og:image" content="/'),
+# SEO metadata - immer auf portfolio.jorven.de aktualisieren
+SEO_PATTERNS = [
+    # Canonical URL
+    (r'(<link rel="canonical" href=")[^"]*"', r'\1https://portfolio.jorven.de/'),
+    # OpenGraph URL
+    (r'(<meta property="og:url" content=")[^"]*"', r'\1https://portfolio.jorven.de/'),
+    # OpenGraph Image
+    (r'(<meta property="og:image" content=")[^"]*"', r'\1https://portfolio.jorven.de/og.png'),
+    # Twitter Image
+    (r'(<meta name="twitter:image" content=")[^"]*"', r'\1https://portfolio.jorven.de/og.png'),
 ]
 
 def should_exclude(name):
@@ -42,11 +43,13 @@ def should_exclude(name):
         return True
     return False
 
+
 def fix_urls_in_html(content):
-    """Fix absolute GitHub URLs in HTML to relative paths."""
-    for pattern, replacement in URL_PATTERNS:
+    """Fix URLs in HTML files - only SEO metadata, leave all other links unchanged."""
+    for pattern, replacement in SEO_PATTERNS:
         content = re.sub(pattern, replacement, content)
     return content
+
 
 def main():
     # Clean dist directory
@@ -54,7 +57,7 @@ def main():
         shutil.rmtree(DIST_DIR)
     os.makedirs(DIST_DIR, exist_ok=True)
     
-    # Copy index.html and fix URLs
+    # Copy index.html and fix URLs (only SEO)
     src_index = os.path.join(SOURCE_DIR, "index.html")
     dst_index = os.path.join(DIST_DIR, "index.html")
     
@@ -64,7 +67,7 @@ def main():
         content = fix_urls_in_html(content)
         with open(dst_index, "w", encoding="utf-8") as f:
             f.write(content)
-        print("Copied index.html with URL fixes")
+        print("Copied index.html with SEO URL fixes")
     
     # Copy font files
     src_fonts = os.path.join(SOURCE_DIR, "fonts")
@@ -120,7 +123,7 @@ def main():
         shutil.copy2(src_og, os.path.join(DIST_DIR, "og.png"))
         print("Copied og.png")
     
-    # Copy favicon files at root level (but exclude git dir files)
+    # Copy favicon files at root level
     for f in os.listdir(SOURCE_DIR):
         fpath = os.path.join(SOURCE_DIR, f)
         if f.endswith((".png", ".ico", ".svg")) and os.path.isfile(fpath):
