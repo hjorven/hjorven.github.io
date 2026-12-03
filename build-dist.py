@@ -111,6 +111,12 @@ def main():
                 shutil.copy2(src_f, dst_f)
                 print(f"Copied img: {f}")
     
+    # Copy project-specific privacy notice
+    src_privacy = os.path.join(SOURCE_DIR, "datenschutz.html")
+    if os.path.exists(src_privacy):
+        shutil.copy2(src_privacy, os.path.join(DIST_DIR, "datenschutz.html"))
+        print("Copied datenschutz.html")
+
     # Copy site.webmanifest
     src_manifest = os.path.join(SOURCE_DIR, "site.webmanifest")
     if os.path.exists(src_manifest):
