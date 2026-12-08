@@ -628,6 +628,7 @@ python3 -m http.server 8000</code><button class="copy" type="button">COPY</butto
 <canvas id="ripples" aria-hidden="true"></canvas>
 
 <aside class="switch" aria-label="Appearance">
+  <button class="mode" id="lang" type="button" aria-label="Switch to German"><span>DE</span></button>
   <button class="mode" id="mode" type="button" aria-label="Switch between light and dark"><span class="orb" aria-hidden="true"></span><span id="mode-lbl">Dark</span></button>
   <div class="swatches" id="swatches" role="radiogroup" aria-label="Accent colour">
     <button class="swatch" type="button" role="radio" data-a="cobalt" style="--c:#2424ff" aria-label="Cobalt"></button>
@@ -647,6 +648,149 @@ python3 -m http.server 8000</code><button class="copy" type="button">COPY</butto
 </aside>
 
 <script>
+  /* Sprache: Englisch ist Standard, Deutsch per Schalter. Schlüssel = englischer Originaltext im HTML */
+  const DE = {
+    'Hjorven · Games, apps and websites': 'Hjorven · Spiele, Apps und Websites',
+    'Portfolio of hjorven: browser games, websites and apps, with install commands for every project.': 'Portfolio von hjorven: Browserspiele, Websites und Apps, mit Installationsbefehlen für jedes Projekt.',
+    'Skip to content': 'Zum Inhalt springen',
+    'Featured': 'Hauptwerke',
+    'Portfolio · github.com/hjorven': 'Portfolio · github.com/hjorven',
+    'Games,': 'Spiele,',
+    'apps and': 'Apps und',
+    'clocks': 'Uhren',
+    'I build browser games, websites and apps for iPhone and Android. Here is a selection of my work, with links to try it out and the commands to build it yourself.': 'Ich baue Browserspiele, Websites und Apps für iPhone und Android. Hier ist eine Auswahl meiner Arbeiten, mit Links zum Ausprobieren und den Befehlen zum Selberbauen.',
+    'See featured work': 'Hauptwerke ansehen',
+    'Play Poly Battle': 'Poly Battle spielen',
+    'Projects': 'Projekte',
+    'Live in the browser': 'Live im Browser',
+    'Languages': 'Sprachen',
+    'Run locally': 'Lokal starten',
+    'Binary Clock': 'Binäruhr',
+    'COPY': 'KOPIEREN',
+    'COPIED': 'KOPIERT',
+    'Then open http://localhost:8000 ·': 'Dann http://localhost:8000 öffnen ·',
+    'Commands for every project': 'Befehle für jedes Projekt',
+    'Opus vivum · Live binary clock': 'Opus vivum · Binäruhr live',
+    'Open Binary Clock →': 'Binäruhr öffnen →',
+    'A strategy game, a wallpaper collection, a browser tool and an iPhone app. Anything marked live runs right in your browser; the numbers match the index below.': 'Ein Strategiespiel, eine Wallpaper-Sammlung, ein Browser-Werkzeug und eine iPhone-App. Alles mit „Live“ läuft direkt im Browser; die Nummern entsprechen dem Verzeichnis unten.',
+    'All repositories': 'Alle Repositories',
+    'Opus I · Strategy · JavaScript': 'Opus I · Strategie · JavaScript',
+    'Turn-based conquest on a world of hexagons, in low-poly 3D. 12 tribes, 27 units, 45 technologies and AI opponents with their own personality.': 'Rundenbasierte Eroberung auf einer Welt aus Sechsecken, in Low-Poly-3D. 12 Stämme, 27 Einheiten, 45 Technologien und KI-Gegner mit eigener Persönlichkeit.',
+    'Play': 'Spielen',
+    'Opus VII · Collection · Python': 'Opus VII · Sammlung · Python',
+    'A growing collection of engraved and generated iPad wallpapers: 22 themes and 222 images, filterable by theme and colour, each in landscape and portrait with a ZIP per theme.': 'Eine wachsende Sammlung gravierter und generierter iPad-Hintergründe: 22 Themen und 222 Bilder, filterbar nach Thema und Farbe, jeweils quer und hoch, mit einem ZIP pro Thema.',
+    'Open': 'Öffnen',
+    'Opus VI · Tool · JavaScript': 'Opus VI · Werkzeug · JavaScript',
+    'Dither Workshop': 'Dither-Werkstatt',
+    '1-bit dither and ASCII art editor in the browser: turn any image into dots, blocks, Braille or characters, paint by hand and export PNG, SVG or text.': '1-Bit-Dither- und ASCII-Art-Editor im Browser: Jedes Bild wird zu Punkten, Blöcken, Braille oder Zeichen, von Hand nachmalen und als PNG, SVG oder Text exportieren.',
+    'Native SwiftUI iPhone app for your own Satisfactory dedicated server: overview, power monitoring and controls. Finds the server on your Wi-Fi automatically.': 'Native SwiftUI-iPhone-App für deinen eigenen Satisfactory Dedicated Server: Übersicht, Stromüberwachung und Steuerung. Findet den Server im WLAN automatisch.',
+    'Repository': 'Repository',
+    'Index': 'Verzeichnis',
+    'Every project. Tap a row to see its install commands.': 'Alle Projekte. Tippe auf eine Zeile, um die Installationsbefehle zu sehen.',
+    'All': 'Alle',
+    'Games': 'Spiele',
+    'Tools': 'Werkzeuge',
+    'Turn-based hex strategy in low-poly 3D': 'Rundenbasierte Hex-Strategie in Low-Poly-3D',
+    'Commands': 'Befehle',
+    'Then open http://localhost:8000 (or run npm run serve, which serves it on port 8080). AI games, hotseat and the campaign run without a server; online matches use Supabase.': 'Dann http://localhost:8000 öffnen (oder npm run serve, das läuft auf Port 8080). KI-Partien, Hotseat und die Kampagne laufen ohne Server; Online-Partien nutzen Supabase.',
+    'Open live': 'Live öffnen',
+    'Time in ones and zeros, with date and options': 'Die Uhrzeit in Einsen und Nullen, mit Datum und Optionen',
+    'Then open http://localhost:8000. Or just double-click index.html.': 'Dann http://localhost:8000 öffnen. Oder einfach index.html doppelklicken.',
+    'Full-screen scrolling text for iPad and desktop': 'Vollbild-Lauftext für iPad und Desktop',
+    'Then open http://localhost:8000. Tap the screen to go full screen. On an iPad you can add the page to your home screen.': 'Dann http://localhost:8000 öffnen. Tippen schaltet in den Vollbildmodus. Auf dem iPad kannst du die Seite zum Home-Bildschirm hinzufügen.',
+    'SwiftUI iPhone app: power monitoring and controls for your own server': 'SwiftUI-iPhone-App: Stromüberwachung und Steuerung für deinen eigenen Server',
+    'SideStore source': 'SideStore-Quelle',
+    'Without a Mac: set up SideStore with a free Apple ID, add this address under Sources and install the app “Satisfactory”. With a Mac: brew install xcodegen, then xcodegen generate.': 'Ohne Mac: SideStore mit einer kostenlosen Apple-ID einrichten, diese Adresse unter Sources hinzufügen und die App „Satisfactory“ installieren. Mit Mac: brew install xcodegen, dann xcodegen generate.',
+    'Android app for listening stats from Last.fm and stats.fm': 'Android-App für Hörstatistiken von Last.fm und stats.fm',
+    'Adjust both paths to your system. The APK ends up in app/build/outputs/apk/debug/app-debug.apk. Requires a Last.fm API key.': 'Beide Pfade an dein System anpassen. Die APK landet in app/build/outputs/apk/debug/app-debug.apk. Braucht einen Last.fm-API-Key.',
+    '1-bit dither and ASCII art editor in the browser: convert images, paint by hand, export PNG, SVG or text': '1-Bit-Dither- und ASCII-Art-Editor im Browser: Bilder umwandeln, von Hand malen, als PNG, SVG oder Text exportieren',
+    'Then open http://localhost:8000. Or use it directly in the browser, nothing to install.': 'Dann http://localhost:8000 öffnen. Oder direkt im Browser nutzen, ohne Installation.',
+    'Engraved and generated iPad wallpapers in 22 themes, with filters and ZIP downloads': 'Gravierte und generierte iPad-Hintergründe in 22 Themen, mit Filtern und ZIP-Downloads',
+    'Then open http://localhost:8000. To render a theme yourself: pip install numpy pillow, then python3 tools/gen/run.py terrazzo.': 'Dann http://localhost:8000 öffnen. Ein Thema selbst rendern: pip install numpy pillow, dann python3 tools/gen/run.py terrazzo.',
+    'What I build': 'Was ich baue',
+    'I · Browser games': 'I · Browserspiele',
+    'Play without installing': 'Spielen ohne Installation',
+    'Low-poly 3D strategy against the AI, in hotseat or online. Runs on GitHub Pages, right in a browser tab.': 'Low-Poly-3D-Strategie gegen die KI, im Hotseat oder online. Läuft auf GitHub Pages, direkt im Browser-Tab.',
+    'Small sites, one idea each': 'Kleine Seiten, je eine Idee',
+    'A binary clock, a full-screen text ticker and a wallpaper gallery: static, fast and framework-free.': 'Eine Binäruhr, ein Vollbild-Lauftext und eine Wallpaper-Galerie: statisch, schnell und ohne Framework.',
+    'iPhone and Android': 'iPhone und Android',
+    'SwiftUI built on GitHub Actions and installed via SideStore, Kotlin with Jetpack Compose.': 'SwiftUI, gebaut mit GitHub Actions und installiert über SideStore, Kotlin mit Jetpack Compose.',
+    'IV · Tools': 'IV · Werkzeuge',
+    'Workshop for the look': 'Werkstatt für den Look',
+    'A browser editor that turns images into 1-bit dither and ASCII art, the same style as this page.': 'Ein Browser-Editor, der Bilder in 1-Bit-Dither und ASCII-Art verwandelt, im selben Stil wie diese Seite.',
+    'Profile on GitHub': 'Profil auf GitHub',
+    'Can I try the projects right away?': 'Kann ich die Projekte sofort ausprobieren?',
+    'Poly Battle, the Binary Clock, Du bleibst and the Dither Workshop run on GitHub Pages. Open the link and you are in, no account and no install.': 'Poly Battle, die Binäruhr, Du bleibst und die Dither-Werkstatt laufen auf GitHub Pages. Link öffnen und los, ohne Konto und ohne Installation.',
+    'Does Poly Battle work on phones and iPads?': 'Läuft Poly Battle auf Handy und iPad?',
+    'Yes, it runs on PC, tablet and phone. After your first visit a service worker lets it work offline too.': 'Ja, es läuft auf PC, Tablet und Handy. Nach dem ersten Besuch funktioniert es dank Service Worker auch offline.',
+    'How do I install the iPhone app without a Mac?': 'Wie installiere ich die iPhone-App ohne Mac?',
+    'Through SideStore with a free Apple ID. The source address is listed in the index under Satisfactory Server App.': 'Über SideStore mit einer kostenlosen Apple-ID. Die Quell-Adresse steht im Verzeichnis unter Satisfactory Server App.',
+    'How are the engravings on this page made?': 'Wie entstehen die Gravuren auf dieser Seite?',
+    'The objects are raymarched in Python, then reduced to two colours with Bayer or Floyd–Steinberg dithering. The hero image uses a line screen, like a copperplate engraving.': 'Die Objekte werden in Python per Raymarching gerendert und dann mit Bayer- oder Floyd–Steinberg-Dithering auf zwei Farben reduziert. Das Titelbild nutzt ein Linienraster wie ein Kupferstich.',
+    'Can I report bugs or contribute?': 'Kann ich Fehler melden oder mitmachen?',
+    'Yes, please, through the issues of each repository. Poly Battle has its own issue templates and a contributing guide.': 'Ja, gern, über die Issues des jeweiligen Repositorys. Poly Battle hat eigene Issue-Vorlagen und einen Leitfaden zum Mitmachen.',
+    'Back to top': 'Nach oben',
+    'Dark': 'Dunkel',
+    'Light': 'Hell',
+    /* Attribute (aria-label) */
+    'Main': 'Hauptmenü',
+    'Choose a project': 'Projekt wählen',
+    'Engraving: a slowly turning icosahedron inside two rings above a fluted column, surrounded by rays': 'Gravur: ein sich langsam drehendes Ikosaeder in zwei Ringen über einer kannelierten Säule, umgeben von Strahlen',
+    'Live preview of the binary clock': 'Live-Vorschau der Binäruhr',
+    'Engraving: hexagon tiles with a tower, a pyramid and trees': 'Gravur: Sechseckfelder mit einem Turm, einer Pyramide und Bäumen',
+    'Engraving: three picture frames on a shelf, a ringed planet in front of the middle one': 'Gravur: drei Bilderrahmen auf einem Regal, vor dem mittleren ein Planet mit Ring',
+    'Engraving: a sphere floating over a stepped field of cubes, like pixels': 'Gravur: eine Kugel schwebt über einem gestuften Feld aus Würfeln, wie Pixel',
+    'Engraving: three server racks with cables': 'Gravur: drei Serverschränke mit Kabeln',
+    'Filter by type': 'Nach Art filtern',
+    'Engraving: a cube, a dodecahedron and a sphere': 'Gravur: ein Würfel, ein Dodekaeder und eine Kugel',
+    'Engraving: a columned temple': 'Gravur: ein Säulentempel',
+    'Engraving: an aqueduct': 'Gravur: ein Aquädukt',
+    'Engraving: an easel with a sphere in front of the canvas': 'Gravur: eine Staffelei mit einer Kugel vor der Leinwand',
+    'Appearance': 'Darstellung',
+    'Switch between light and dark': 'Zwischen hell und dunkel wechseln',
+    'Accent colour': 'Akzentfarbe',
+    'Cobalt': 'Kobalt', 'Violet': 'Violett', 'Purple': 'Lila', 'Crimson': 'Karmesin', 'Vermilion': 'Zinnober',
+    'Lime': 'Limette', 'Green': 'Grün', 'Patina': 'Patina', 'Turquoise': 'Türkis',
+    'Switch to German': 'Auf Deutsch umschalten',
+    'Switch to English': 'Auf Englisch umschalten'
+  };
+  let lang = 'en';
+  try { if (localStorage.getItem('lang') === 'de') lang = 'de'; } catch (e) {}
+  /* t(): übersetzt einen englischen Text; fehlt die Übersetzung, bleibt der englische Text stehen */
+  function t(en) { return lang === 'de' && DE[en] != null ? DE[en] : en; }
+  const ATTRS = ['aria-label', 'content'];
+  const origText = new WeakMap(), origAttr = new WeakMap();
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.title = t('Hjorven · Games, apps and websites');
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => n.parentElement.closest('script, style, code') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    for (let n; (n = walker.nextNode());) {
+      if (!origText.has(n)) origText.set(n, n.nodeValue);
+      const o = origText.get(n), key = o.replace(/\s+/g, ' ').trim();
+      if (!key || DE[key] == null) continue;
+      n.nodeValue = o.replace(/\S[\s\S]*\S|\S/, t(key));
+    }
+    document.querySelectorAll('[aria-label], meta[name=description]').forEach(el => {
+      ATTRS.forEach(a => {
+        if (!el.hasAttribute(a) || (a === 'content' && el.tagName !== 'META')) return;
+        let m = origAttr.get(el); if (!m) origAttr.set(el, m = {});
+        if (!(a in m)) m[a] = el.getAttribute(a);
+        el.setAttribute(a, t(m[a]));
+      });
+    });
+    const lb = document.getElementById('lang');
+    if (lb) { lb.querySelector('span').textContent = lang === 'de' ? 'EN' : 'DE'; lb.setAttribute('aria-label', t(lang === 'de' ? 'Switch to English' : 'Switch to German')); }
+  }
+  applyLang();
+  document.getElementById('lang').addEventListener('click', () => {
+    lang = lang === 'de' ? 'en' : 'de';
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    applyLang(); syncUI();
+  });
+</script>
+<script>
   /* Befehls-Tabs mit Kopierknopf */
   const cmd = document.getElementById('cmd');
   document.querySelectorAll('.term .tabs button').forEach(b => b.addEventListener('click', () => {
@@ -657,7 +801,7 @@ python3 -m http.server 8000</code><button class="copy" type="button">COPY</butto
     e.preventDefault();
     const code = btn.parentElement.querySelector('code').textContent;
     navigator.clipboard?.writeText(code).then(() => {
-      btn.textContent = 'COPIED'; setTimeout(() => btn.textContent = 'COPY', 1400);
+      btn.textContent = t('COPIED'); setTimeout(() => btn.textContent = t('COPY'), 1400);
     });
   }));
 
@@ -704,7 +848,7 @@ python3 -m http.server 8000</code><button class="copy" type="button">COPY</butto
   const modeBtn = document.getElementById('mode'), modeLbl = document.getElementById('mode-lbl');
   const swatches = [...document.querySelectorAll('.swatch')];
   function syncUI() {
-    modeLbl.textContent = root.dataset.theme === 'light' ? 'Light' : 'Dark';
+    modeLbl.textContent = t(root.dataset.theme === 'light' ? 'Light' : 'Dark');
     modeBtn.setAttribute('aria-pressed', root.dataset.theme === 'light');
     swatches.forEach(b => { b.setAttribute('aria-checked', b.dataset.a === root.dataset.accent); b.tabIndex = b.dataset.a === root.dataset.accent ? 0 : -1; });
   }
