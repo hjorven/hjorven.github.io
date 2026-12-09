@@ -1,0 +1,13 @@
+{
+  "name": "jorven-portfolio",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "portfolio.jorven.de",
+      "custom_domain": true
+    }
+  ]
+}
