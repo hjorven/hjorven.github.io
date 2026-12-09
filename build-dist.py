@@ -27,13 +27,13 @@ EXCLUDE = {
 # SEO metadata - immer auf portfolio.jorven.de aktualisieren
 SEO_PATTERNS = [
     # Canonical URL
-    (r'(<link rel="canonical" href=")[^"]*"', r'\1https://portfolio.jorven.de/'),
+    (r'(<link rel="canonical" href=")[^"]*"', r'\1https://portfolio.jorven.de/"'),
     # OpenGraph URL
-    (r'(<meta property="og:url" content=")[^"]*"', r'\1https://portfolio.jorven.de/'),
+    (r'(<meta property="og:url" content=")[^"]*"', r'\1https://portfolio.jorven.de/"'),
     # OpenGraph Image
-    (r'(<meta property="og:image" content=")[^"]*"', r'\1https://portfolio.jorven.de/og.png'),
+    (r'(<meta property="og:image" content=")[^"]*"', r'\1https://portfolio.jorven.de/og.png"'),
     # Twitter Image
-    (r'(<meta name="twitter:image" content=")[^"]*"', r'\1https://portfolio.jorven.de/og.png'),
+    (r'(<meta name="twitter:image" content=")[^"]*"', r'\1https://portfolio.jorven.de/og.png"'),
 ]
 
 def should_exclude(name):
@@ -122,6 +122,12 @@ def main():
     if os.path.exists(src_og):
         shutil.copy2(src_og, os.path.join(DIST_DIR, "og.png"))
         print("Copied og.png")
+
+    # Copy _headers (Security-Header fuer Cloudflare Workers Static Assets)
+    src_headers = os.path.join(SOURCE_DIR, "_headers")
+    if os.path.exists(src_headers):
+        shutil.copy2(src_headers, os.path.join(DIST_DIR, "_headers"))
+        print("Copied _headers")
     
     # Copy favicon files at root level
     for f in os.listdir(SOURCE_DIR):
