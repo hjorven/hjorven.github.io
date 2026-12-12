@@ -1,8 +1,8 @@
 The font files in this directory are bundled from Fontsource
-(https://fontsource.org) and are licensed under the SIL Open Font License,
+(https://fontsource.org), Mona Sans from GitHub, and are licensed under the SIL Open Font License,
 Version 1.1. The full license text follows the copyright notices below.
 
-Instrument Serif (instrument-serif-latin-400-normal.woff2, instrument-serif-latin-400-italic.woff2)
+Instrument Serif (instrument-serif-latin-400-italic.woff2)
   Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 
 IBM Plex Mono (ibm-plex-mono-latin-400-normal.woff2)
@@ -10,6 +10,9 @@ IBM Plex Mono (ibm-plex-mono-latin-400-normal.woff2)
 
 Inter Tight (inter-tight-latin-wght-normal.woff2)
   Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight)
+
+Mona Sans (mona-sans-wdth-wght.woff2)
+  Copyright 2023 The Mona Sans Project Authors (https://github.com/github/mona-sans)
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
