@@ -1,12 +1,12 @@
 {
-  "name": "Hjorven Portfolio",
-  "short_name": "Hjorven",
-  "description": "Games, apps and clocks by hjorven.",
+  "name": "Jorven Portfolio",
+  "short_name": "Jorven",
+  "description": "Games, apps and clocks by Jorven, with the commands to build each one.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#10112c",
-  "theme_color": "#10112c",
+  "background_color": "#0f110d",
+  "theme_color": "#0f110d",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
