@@ -1,22 +1,22 @@
 # hjorven.github.io
 
-Personal portfolio of [hjorven](https://github.com/hjorven) in a 1-bit dither / techno-classicism style.
+Portfolio of [hjorven](https://github.com/hjorven), the long version of [jorven.de](https://jorven.de) and in the same style: green-black ground, one acid lime, huge narrow type, a hand-drawn signature and contour lines.
 
 Live: https://hjorven.github.io/
 
 ## Features
 
-- Seven projects (four featured) with install commands for each one
+- Seven projects (four featured as stacked cards) with install commands for each one, filterable by type
+- Live drawings per featured project on canvas: hex tiles for Poly Battle, contour frames for the wallpapers, a 1-bit dithered sphere for the Dither Workshop, a power graph for the Satisfactory app
 - Live binary clock
-- Light and dark theme plus 12 accent colours; every switch spreads across the page as a wave (View Transitions API)
-- Animations: engravings develop dot by dot as they scroll into view, the hero icosahedron turns (24 pre-rendered frames) with scroll parallax, and taps send out a dithered ripple. All of it is off when the system asks for reduced motion.
-- Wallpapers: 24 iPad Safari start-page backgrounds in all 12 colours at [/wallpapers/](https://hjorven.github.io/wallpapers/), kept in their own repository (see below)
+- Contour lines and a cursor trail in the hero, the signature draws itself, highlighter marks and circled numbers appear on scroll
+- Wallpapers: iPad Safari start-page backgrounds at [/wallpapers/](https://hjorven.github.io/wallpapers/), kept in their own repository (see below)
 - Favicon, home-screen icons, web manifest and a link preview image (`og.png`)
-- No build step, no frameworks, no trackers. Fonts are self-hosted.
+- No build step, no frameworks, no trackers. Fonts are self-hosted. With reduced motion everything stands still.
 
 ## Wallpapers
 
-The wallpapers live in their own repository now: [hjorven/wallpapers](https://github.com/hjorven/wallpapers), served at https://hjorven.github.io/wallpapers/. GitHub Pages serves that project site under the same path, so the old link keeps working.
+The wallpapers live in their own repository: [hjorven/wallpapers](https://github.com/hjorven/wallpapers), served at https://hjorven.github.io/wallpapers/. GitHub Pages serves that project site under the same path, so the link keeps working.
 
 ## Run locally
 
@@ -28,20 +28,18 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Engravings
+## Icons and link preview
 
-The images in `img/` are 1-bit alpha masks rendered with `tools/render.py` (raymarching in NumPy, then Bayer, Floyd–Steinberg or line-screen dithering). The page tints them with the current accent colour. The card images come out of the script as blue-on-navy PNGs; for the page only the blue pixels are kept as an alpha mask.
+`tools/brand.py` draws the favicons, the home-screen icons and `og.png` with the same fonts, colours, contour lines and signature as the page.
 
 ```bash
 pip install numpy pillow
-python3 tools/render.py out hex rack frames pixels dice temple arch easel
-python3 tools/hero_layers.py out 24   # hero layers: rays, column and the 24-frame icosahedron sprite
-python3 tools/hero_knock.py           # backing for the icosahedron sprite, from img/hero-ico.png
+python3 tools/brand.py
 ```
 
 ## Fonts
 
-Instrument Serif, IBM Plex Mono and Inter Tight, all under the SIL Open Font License, bundled from Fontsource.
+Mona Sans (display), Inter Tight (text), Instrument Serif italic (the spoken parts) and IBM Plex Mono (commands), all under the SIL Open Font License.
 
 ## License
 

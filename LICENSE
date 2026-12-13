@@ -21,5 +21,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 The fonts in fonts/ are not covered by this license; they are licensed under
-the SIL Open Font License, see fonts/LICENSE. The images in img/ and the
-rendering scripts in tools/ are covered by this license.
+the SIL Open Font License, see fonts/LICENSE. The drawing script in tools/ and the images it
+makes are covered by this license.
