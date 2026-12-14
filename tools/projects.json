@@ -56,22 +56,6 @@
    "run": "git clone https://github.com/hjorven/hafenmeister.git\ncd hafenmeister\npython3 -m http.server 8000 -d web"
   },
   {
-   "id": "warfront",
-   "name": "Warfront",
-   "group": "games",
-   "started": "2026-11",
-   "line": "A rebuild of OpenFront.io on a world map, against five bot nations.",
-   "about": "Take land, build cities, ports and factories, run trains and trade ships, make and break alliances. You win by owning all 1,520 land tiles.",
-   "hard": "OpenFront is played on far bigger maps with real people. Warfront has 4,608 tiles and five bots, so every range and timer had to be scaled down until the game still felt the same: trains reach 12 tiles instead of 100, warships 20 instead of 130.",
-   "stack": [
-    "JavaScript",
-    "Canvas 2D"
-   ],
-   "play": "https://hjorven.github.io/warfront-pages/",
-   "code": "https://github.com/hjorven/warfront-pages",
-   "run": "git clone https://github.com/hjorven/warfront-pages.git\ncd warfront-pages\npython3 -m http.server 8000"
-  },
-  {
    "id": "frostlinie",
    "name": "Frostlinie",
    "de": true,
