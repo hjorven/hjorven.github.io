@@ -1,22 +1,26 @@
-# hjorven.github.io
+# portfolio.jorven.de
 
-Portfolio of [hjorven](https://github.com/hjorven), the long version of [jorven.de](https://jorven.de) and in the same style: green-black ground, one acid lime, huge narrow type, a hand-drawn signature and contour lines.
+The public projects on [hjorven](https://github.com/hjorven)'s GitHub in one list (empty repositories and forks left out): what each one does, what was hard, and the commands to run it. The long version of [jorven.de](https://jorven.de), in the same style.
 
-Live: https://hjorven.github.io/
+**Live:** https://portfolio.jorven.de/
 
-## Features
+## What's on the page
 
-- Seven projects (four featured as stacked cards) with install commands for each one, filterable by type
-- Live drawings per featured project on canvas: hex tiles for Poly Battle, contour frames for the wallpapers, a 1-bit dithered sphere for the Dither Workshop, a power graph for the Satisfactory app
-- Live binary clock
-- Contour lines and a cursor trail in the hero, the signature draws itself, highlighter marks and circled numbers appear on scroll
-- Wallpapers: iPad Safari start-page backgrounds at [/wallpapers/](https://hjorven.github.io/wallpapers/), kept in their own repository (see below)
-- Favicon, home-screen icons, web manifest and a link preview image (`og.png`)
-- No build step, no frameworks, no trackers. Fonts are self-hosted. With reduced motion everything stands still.
+- An index of 19 projects in four groups (games, web tools, apps and hardware, small things). Each row opens to show a description, the hard part, the stack, a Play and a Code link, and the commands to run it with a copy button.
+- A filter by group, a timeline by the month of each repository's first commit, and a count of the tools and languages used in at least two projects.
+- Contour lines in the hero (drawn once, never animated) and the hand-drawn signature from jorven.de.
+- No frameworks, no trackers, no inline scripts or styles. Fonts are self-hosted. Without JavaScript every row still opens; only the filter and the copy buttons need it.
 
-## Wallpapers
+## How it is built
 
-The wallpapers live in their own repository: [hjorven/wallpapers](https://github.com/hjorven/wallpapers), served at https://hjorven.github.io/wallpapers/. GitHub Pages serves that project site under the same path, so the link keeps working.
+The project list lives in [`tools/projects.json`](tools/projects.json). The page is generated from it and committed, so GitHub Pages and Cloudflare serve the same file.
+
+```bash
+python3 tools/build_page.py    # writes index.html and 404.html, sets ?v= on CSS and JS to a hash of their content
+python3 tools/brand.py         # icons and og.png (needs numpy and pillow)
+```
+
+Every fact in `projects.json` comes from the project's own repository (README, code, first commit). The games' text is German in most of them; the page says so per project.
 
 ## Run locally
 
@@ -26,16 +30,18 @@ cd hjorven.github.io
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000.
-
-## Icons and link preview
-
-`tools/brand.py` draws the favicons, the home-screen icons and `og.png` with the same fonts, colours, contour lines and signature as the page.
+Then open http://localhost:8000. To test with the real headers (CSP, 404 page), build `dist/` and use Wrangler:
 
 ```bash
-pip install numpy pillow
-python3 tools/brand.py
+python3 build-dist.py
+npx wrangler dev
 ```
+
+## Hosting
+
+portfolio.jorven.de is a Cloudflare Worker with static assets (`jorven-portfolio`). Every push to `main` runs `python3 build-dist.py`, which copies only the files the site needs into `dist/`, and then `npx wrangler deploy`. README, LICENSE, `tools/` and `wrangler.jsonc` are not uploaded. [`wrangler.jsonc`](wrangler.jsonc) turns off the `workers.dev` address, preview URLs and request logs. Security headers are in [`_headers`](_headers).
+
+The same files are also served by GitHub Pages at https://hjorven.github.io/. The canonical address is portfolio.jorven.de. Project sites such as https://hjorven.github.io/wallpapers/ come from their own repositories.
 
 ## Fonts
 
@@ -43,4 +49,4 @@ Mona Sans (display), Inter Tight (text), Instrument Serif italic (the spoken par
 
 ## License
 
-The code, images and scripts are under the MIT License (`LICENSE`). The fonts are under the SIL Open Font License; their copyright notices and the license text are in `fonts/LICENSE`.
+The code, images and scripts are under the MIT License (`LICENSE`). The fonts are under the SIL Open Font License; their copyright notices and the license text are in `assets/fonts/LICENSE`.
