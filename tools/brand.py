@@ -5,8 +5,9 @@
     python3 tools/brand.py
 
 Writes favicon.svg, favicon-32.png, favicon.ico, apple-touch-icon.png, icons/*.png and og.png
-into the repository root. Fonts come from fonts/.
+into the repository root. Fonts come from assets/fonts/.
 """
+import json
 import re
 from pathlib import Path
 
@@ -14,13 +15,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
+N = len(json.loads((ROOT / "tools" / "projects.json").read_text(encoding="utf-8"))["projects"])
 INK, LIME, PAPER, MUTE = (15, 17, 13), (215, 255, 60), (239, 238, 230), (141, 146, 127)
 
-# The signature from jorven.de (one path, only M and C commands)
-SIG = ("M643 -715C638 -710 627 -708 614 -687C601 -666 586 -634 567 -586C548 -538 524 -464 501 -400C478 -336 457 -262 428 -200"
-       "C399 -138 370 -85 340 -50C310 -15 278 0 245 -5C212 -10 181 -32 160 -70C139 -108 126 -162 127 -220C128 -278 142 -337 168 -390"
-       "C194 -443 232 -490 281 -520C330 -550 390 -563 452 -558C514 -553 577 -530 635 -492C693 -454 746 -402 789 -338"
-       "C832 -274 865 -198 887 -119C909 -40 920 42 918 121")
+# The signature from jorven.de, the same paths as on the page (tools/signature.txt, only M and C commands)
+SIG = [l.strip() for l in (ROOT / "tools" / "signature.txt").read_text().splitlines() if l.strip()]
 # The J of the icons, drawn by hand in a 64 x 64 box
 J_PATH = "M41 13C41 20 41 30 40 38C39 46 34 51 27 50C22 49 19 45 19 41"
 
@@ -112,13 +111,13 @@ def topo(w, h, cs, alpha, width, seed=0.0, scale=3.2):
 
 
 def mona(px, wdth=75, wght=900):
-    f = ImageFont.truetype(str(ROOT / "fonts" / "mona-sans-wdth-wght.woff2"), px)
+    f = ImageFont.truetype(str(ROOT / "assets" / "fonts" / "mona-sans-wdth-wght.woff2"), px)
     f.set_variation_by_axes([wdth, wght])
     return f
 
 
 def inter(px, wght=600):
-    f = ImageFont.truetype(str(ROOT / "fonts" / "inter-tight-latin-wght-normal.woff2"), px)
+    f = ImageFont.truetype(str(ROOT / "assets" / "fonts" / "inter-tight-latin-wght-normal.woff2"), px)
     f.set_variation_by_axes([wght])
     return f
 
@@ -155,23 +154,25 @@ def og():
     im.alpha_composite(topo(W, H, 14 * S, 60, round(1.2 * S), seed=1.3))
     d = ImageDraw.Draw(im)
     # name, bottom left, as large as the width allows
-    word = "PORTFOLIO"
+    word = "INDEX"
     px = 400 * S
     f = mona(px)
     while f.getlength(word) > W - 2 * 52 * S:
         px -= 4 * S
         f = mona(px)
     d.text((44 * S, H - 120 * S), word, font=f, fill=LIME, anchor="ls")
-    # signature, drawn over the name like in the hero
+    # signature, top right and tilted like in the hero (viewBox -22 -765 2734 910)
     sig = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(sig)
-    k = .42 * S
-    pts = [(260 * S + (x - 127) * k, 300 * S + (y + 715) * k * .9 - 260 * S) for x, y in bezier_points(SIG)]
-    stroke(sd, pts, 7 * S, PAPER)
-    im.alpha_composite(sig.rotate(7, resample=Image.BICUBIC, center=(W * .35, H * .35)))
-    d.text((52 * S, 60 * S + 14 * S), "Portfolio, the long version", font=inter(22 * S, 500), fill=MUTE, anchor="ls")
-    d.text((W - 52 * S, 60 * S + 14 * S), "hjorven.github.io", font=inter(22 * S, 500), fill=MUTE, anchor="rs")
-    d.text((52 * S, H - 58 * S), "Games, apps and clocks. With the commands to build each one.", font=inter(34 * S, 600), fill=PAPER, anchor="ls")
+    k = 430 * S / 2734
+    x0, y0 = W - 52 * S - 430 * S, 96 * S
+    for path in SIG:
+        pts = [(x0 + (x + 22) * k, y0 + (y + 765) * k) for x, y in bezier_points(path)]
+        stroke(sd, pts, 40 * k, PAPER)
+    im.alpha_composite(sig.rotate(8, resample=Image.BICUBIC, center=(x0 + 215 * S, y0 + 70 * S)))
+    d.text((52 * S, 60 * S + 14 * S), "Jorven, projects", font=inter(22 * S, 500), fill=MUTE, anchor="ls")
+    d.text((W - 52 * S, 60 * S + 14 * S), "portfolio.jorven.de", font=inter(22 * S, 500), fill=MUTE, anchor="rs")
+    d.text((52 * S, H - 58 * S), f"{N} games, tools and apps. What each one does and how to run it.", font=inter(34 * S, 600), fill=PAPER, anchor="ls")
     return im.convert("RGB").resize((1200, 630), Image.LANCZOS)
 
 
