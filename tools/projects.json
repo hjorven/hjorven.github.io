@@ -1,0 +1,338 @@
+{
+ "groups": [
+  {
+   "id": "games",
+   "name": "Games"
+  },
+  {
+   "id": "tools",
+   "name": "Web tools"
+  },
+  {
+   "id": "apps",
+   "name": "Apps and hardware"
+  },
+  {
+   "id": "small",
+   "name": "Small things"
+  }
+ ],
+ "projects": [
+  {
+   "id": "poly-battle",
+   "name": "Poly Battle",
+   "group": "games",
+   "started": "2026-10",
+   "line": "Turn-based strategy on a hex map in low-poly 3D, inspired by Polytopia.",
+   "about": "12 tribes, 25 units you can train and 45 technologies. Play against the AI, hotseat on one device, or online with 2 to 5 players. 13 campaign missions and a daily challenge with a leaderboard.",
+   "hard": "The 3D models. There are no model files: every unit, building and landmark is built in code from Three.js boxes, cylinders and cones. Geometries are cached by size and materials shared per colour so a full map stays smooth on a phone.",
+   "stack": [
+    "JavaScript",
+    "Three.js",
+    "Supabase",
+    "Playwright"
+   ],
+   "lang": "Game text in German",
+   "play": "https://poly.jorven.de/",
+   "code": "https://github.com/hjorven/Poly-battle-web",
+   "run": "git clone https://github.com/hjorven/Poly-battle-web.git\ncd Poly-battle-web\nnpm install\nnpm run serve"
+  },
+  {
+   "id": "hafenmeister",
+   "name": "Hafenmeister",
+   "de": true,
+   "group": "games",
+   "started": "2026-11",
+   "line": "A cosy 3D builder: grow a jetty on a dune lake into a seaport.",
+   "about": "Boats come in from the sea, you give each one a berth and collect the mooring fee. 8 stages, 15 coasts and 68 boat stories. Runs on PC, tablet and phone, and offline as a web app.",
+   "hard": "The rendering. A full harbour has more than 100 boats, which meant about 1,800 draw calls per frame on a phone. Each boat now switches between three levels of detail by its size on screen, and distant boats are batched into two draw calls.",
+   "stack": [
+    "JavaScript",
+    "Three.js"
+   ],
+   "lang": "Game text in German",
+   "play": "https://hafenmeister.jorven.de/",
+   "code": "https://github.com/hjorven/hafenmeister",
+   "run": "git clone https://github.com/hjorven/hafenmeister.git\ncd hafenmeister\npython3 -m http.server 8000 -d web"
+  },
+  {
+   "id": "warfront",
+   "name": "Warfront",
+   "group": "games",
+   "started": "2026-11",
+   "line": "A rebuild of OpenFront.io on a world map, against five bot nations.",
+   "about": "Take land, build cities, ports and factories, run trains and trade ships, make and break alliances. You win by owning all 1,520 land tiles.",
+   "hard": "OpenFront is played on far bigger maps with real people. Warfront has 4,608 tiles and five bots, so every range and timer had to be scaled down until the game still felt the same: trains reach 12 tiles instead of 100, warships 20 instead of 130.",
+   "stack": [
+    "JavaScript",
+    "Canvas 2D"
+   ],
+   "play": "https://hjorven.github.io/warfront-pages/",
+   "code": "https://github.com/hjorven/warfront-pages",
+   "run": "git clone https://github.com/hjorven/warfront-pages.git\ncd warfront-pages\npython3 -m http.server 8000"
+  },
+  {
+   "id": "frostlinie",
+   "name": "Frostlinie",
+   "de": true,
+   "group": "games",
+   "started": "2026-11",
+   "line": "A small turn-based tactics game in 2D: a squad of three on a polar station.",
+   "about": "Three sectors of a station that has stopped answering, two actions per turn, and an AI that plays the other side. Rules, maps and game state have their own tests.",
+   "stack": [
+    "JavaScript",
+    "Canvas 2D",
+    "node:test"
+   ],
+   "lang": "Game text in German",
+   "play": "https://hjorven.github.io/frostlinie/",
+   "code": "https://github.com/hjorven/frostlinie",
+   "run": "git clone https://github.com/hjorven/frostlinie.git\ncd frostlinie\nnpm run serve"
+  },
+  {
+   "id": "automation",
+   "name": "Automation",
+   "group": "games",
+   "started": "2026-10",
+   "line": "A factory game for the iPad: mine, put it on belts, process it, deliver it.",
+   "about": "Started in 2D with PixiJS and moved to low-poly 3D with Three.js. Belts and items are instanced meshes, so many moving items can be drawn at once. A prototype, worked on over four days in October.",
+   "stack": [
+    "TypeScript",
+    "Three.js",
+    "Vite",
+    "Vitest"
+   ],
+   "lang": "Game text in German",
+   "play": "https://hjorven.github.io/Automation/",
+   "code": "https://github.com/hjorven/Automation",
+   "run": "git clone https://github.com/hjorven/Automation.git\ncd Automation\nnpm install\nnpm run dev"
+  },
+  {
+   "id": "satis-fpv",
+   "name": "Satis-FPV",
+   "group": "games",
+   "started": "2026-10",
+   "line": "An FPV drone mod for Satisfactory, flown with a real radio controller.",
+   "about": "Acro, angle and horizon modes, Betaflight rates and PID tuning, a LiPo battery that sags under load, and radio range with failsafe. A radio such as a Radiomaster Pocket works as a USB joystick. The work is on a branch; main only has the README.",
+   "stack": [
+    "C++",
+    "Unreal Engine",
+    "SML"
+   ],
+   "code": "https://github.com/hjorven/Satis-FPV/tree/feat/project-thread-7blv7j"
+  },
+  {
+   "id": "soundtrail",
+   "name": "Soundtrail",
+   "group": "tools",
+   "started": "2026-05",
+   "line": "Your listening stats from stats.fm, Last.fm, ListenBrainz or a Spotify export.",
+   "about": "Top tracks, artists, albums and genres, listening times by hour and weekday, and share cards. No account and no server of its own: requests go straight from the browser to the source. Built on Listening Stats by Xndr.",
+   "hard": "Getting four APIs to fill one dashboard. Each fails in its own way. Last.fm reports rate limits inside a normal HTTP 200 response, and ListenBrainz can answer 204 while it hasn't computed someone's stats yet.",
+   "stack": [
+    "TypeScript",
+    "React",
+    "esbuild",
+    "IndexedDB"
+   ],
+   "play": "https://soundtrail.jorven.de/",
+   "code": "https://github.com/hjorven/soundtrail",
+   "run": "git clone https://github.com/hjorven/soundtrail.git\ncd soundtrail\npnpm install\npnpm build:web\npython3 -m http.server 8000 -d dist-web"
+  },
+  {
+   "id": "gridscape",
+   "name": "Gridscape",
+   "group": "tools",
+   "started": "2026-11",
+   "line": "Turns any GitHub profile into a 3D skyline of its contributions.",
+   "about": "One building per day of the contribution calendar, for the last year or any year back to 2008. Streaks, top languages, a share card and a README badge.",
+   "hard": "A year is 53 weeks wide and 7 days deep, and it has to fit a wide monitor and an upright phone. The camera runs a binary search for the closest distance where the whole city stays on screen, and on portrait screens it looks down the long axis.",
+   "stack": [
+    "JavaScript",
+    "Three.js",
+    "GitHub API"
+   ],
+   "play": "https://hjorven.github.io/gridscape/",
+   "code": "https://github.com/hjorven/gridscape",
+   "run": "git clone https://github.com/hjorven/gridscape.git\ncd gridscape\npython3 -m http.server 8000"
+  },
+  {
+   "id": "dither",
+   "name": "Dither Workshop",
+   "group": "tools",
+   "started": "2026-11",
+   "line": "Turns images into Braille, block or ASCII art that you can keep drawing on.",
+   "about": "7 character sets, 8 dithering methods and 8 drawing tools. Export as text, PNG or SVG. Images never leave the browser.",
+   "hard": "Drawing single dots in three character sets that split a cell differently (Braille 2 × 4, quarter blocks 2 × 2, half blocks 1 × 2). Every character becomes one 8-bit mask on a shared grid, so the tools only flip bits.",
+   "stack": [
+    "JavaScript",
+    "Canvas 2D"
+   ],
+   "play": "https://hjorven.github.io/dither-werkstatt/",
+   "code": "https://github.com/hjorven/dither-werkstatt",
+   "run": "git clone https://github.com/hjorven/dither-werkstatt.git\ncd dither-werkstatt\npython3 -m http.server 8000"
+  },
+  {
+   "id": "schulcloud",
+   "name": "Schul-Cloud Downloader",
+   "group": "tools",
+   "started": "2026-11",
+   "line": "Downloads all your course files from the Brandenburg Schul-Cloud in one go.",
+   "about": "Sorted by course, topic and board, with filters for course, date and file type. A second run only fetches new files. Works as a command-line tool or in the browser, and it only reads.",
+   "stack": [
+    "Python",
+    "JavaScript"
+   ],
+   "lang": "Interface in German",
+   "play": "https://hjorven.github.io/schulcloud-downloader/",
+   "code": "https://github.com/hjorven/schulcloud-downloader",
+   "run": "git clone https://github.com/hjorven/schulcloud-downloader.git\ncd schulcloud-downloader\npython3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\nsc-dl web"
+  },
+  {
+   "id": "wallpapers",
+   "name": "Wallpapers",
+   "group": "tools",
+   "started": "2026-11",
+   "line": "22 themes of wallpapers for the iPad, most of them drawn by code.",
+   "about": "Every theme except one is a Python script with numpy and Pillow. The page runs the same scripts in the browser through Pyodide, so a wallpaper can be rendered for any screen size instead of cropped.",
+   "stack": [
+    "Python",
+    "numpy",
+    "Pillow",
+    "Pyodide"
+   ],
+   "play": "https://hjorven.github.io/wallpapers/",
+   "code": "https://github.com/hjorven/wallpapers",
+   "run": "git clone https://github.com/hjorven/wallpapers.git\ncd wallpapers\npython3 -m http.server 8000"
+  },
+  {
+   "id": "fahrtenbuch",
+   "name": "Fahrtenbuch",
+   "de": true,
+   "group": "apps",
+   "started": "2026-11",
+   "line": "A trip log for my family's three cars, with iPhone and Android apps and a home server.",
+   "about": "GPS trips in the background, receipts read from a photo on the phone, cost per kilometre and who owes whom each month. The phones sync through PocketBase on a Raspberry Pi, and a small ESP32 display next to it shows the numbers.",
+   "hard": "Keeping three phones in sync when any of them can be offline for days. Every record gets its ID on the phone, nothing is ever hard-deleted, and the odometer can only go up through the server.",
+   "stack": [
+    "Swift",
+    "Kotlin",
+    "PocketBase",
+    "C++"
+   ],
+   "lang": "App text in German",
+   "code": "https://github.com/hjorven/Fahrtenbuch-App",
+   "run": "git clone -b server https://github.com/hjorven/Fahrtenbuch-App.git\ncd Fahrtenbuch-App/server\ndocker compose up -d"
+  },
+  {
+   "id": "satisfactory",
+   "name": "Satisfactory Server",
+   "group": "apps",
+   "started": "2026-10",
+   "line": "An iPhone app to check and control a Satisfactory dedicated server.",
+   "about": "Power chart, players, map, save games, backups and scheduled restarts, plus home and lock screen widgets. It talks to a web service that runs next to the game server, which is not public.",
+   "hard": "There is no Mac. The Xcode project is generated from a YAML file, every build runs on a GitHub Actions macOS runner without signing, and SideStore signs the app on the phone.",
+   "stack": [
+    "Swift",
+    "SwiftUI",
+    "XcodeGen",
+    "GitHub Actions"
+   ],
+   "lang": "App text in German",
+   "code": "https://github.com/hjorven/Satisfactory-Server-App",
+   "run": "git clone https://github.com/hjorven/Satisfactory-Server-App.git\ncd Satisfactory-Server-App\nbrew install xcodegen\nxcodegen generate\nopen SatisfactoryServerApp.xcodeproj"
+  },
+  {
+   "id": "rssi",
+   "name": "RSSI-Locator",
+   "group": "apps",
+   "started": "2026-10",
+   "line": "Finds devices at home from their radio signal, using two or more Pico boards.",
+   "about": "Each node scans for Bluetooth and Wi-Fi signals and sends their strength to a small Python server, which turns it into a position on a floor map. Expect 1 to 3 metres indoors.",
+   "hard": "One reading jumps by 5 to 10 dB when someone walks past. The server uses the median of the last 7 readings and shows every position with an honest 95% error ellipse.",
+   "stack": [
+    "Python",
+    "FastAPI",
+    "MicroPython"
+   ],
+   "code": "https://github.com/hjorven/RSSI-Locator",
+   "run": "git clone https://github.com/hjorven/RSSI-Locator.git\ncd RSSI-Locator/server\npython3 -m venv .venv\n.venv/bin/pip install -r requirements-dev.txt\n.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8099\n# in a second terminal, from the repository root:\nserver/.venv/bin/python tools/simulate_nodes.py --nodes A,B,C --devices 8"
+  },
+  {
+   "id": "plattenspieler",
+   "name": "Plattenspieler",
+   "de": true,
+   "group": "apps",
+   "started": "2026-07",
+   "line": "A turntable look for Spotify: the album art spins as a vinyl record.",
+   "about": "33⅓, 45 or 78 RPM, a tonearm that follows the song and a peak meter. A Spicetify custom app for the Spotify desktop client.",
+   "hard": "Spotify only reports the playback position every few hundred milliseconds. The app extrapolates from the last report on every frame, and a damped spring pulls the arm towards it so it glides and never overshoots.",
+   "stack": [
+    "TypeScript",
+    "React",
+    "Spicetify"
+   ],
+   "code": "https://github.com/hjorven/spicetify-plattenspieler",
+   "run": "curl -fsSL https://raw.githubusercontent.com/hjorven/spicetify-plattenspieler/master/install.sh | bash"
+  },
+  {
+   "id": "listening-android",
+   "name": "Listening Stats for Android",
+   "group": "apps",
+   "started": "2026-05",
+   "line": "An Android app for listening stats from Last.fm and stats.fm.",
+   "about": "Top lists, listening times and a calendar heatmap, with album art from Deezer when the other sources have none. I made it to learn Kotlin and Jetpack Compose.",
+   "stack": [
+    "Kotlin",
+    "Jetpack Compose"
+   ],
+   "code": "https://github.com/hjorven/listening-stats-android-concept",
+   "run": "git clone https://github.com/hjorven/listening-stats-android-concept.git\ncd listening-stats-android-concept\n./gradlew assembleDebug"
+  },
+  {
+   "id": "bad-apple",
+   "name": "Bad Apple Earth",
+   "group": "small",
+   "started": "2026-11",
+   "line": "The Bad Apple!! video, rebuilt from real Sentinel-2 satellite images.",
+   "about": "Bright parts of the video are drawn with bright land like sand, dark parts with forest and deep water. 147 scenes from 38 regions, matched on the GPU.",
+   "hard": "Keeping the figure readable without turning the satellite images into grey paint. It took twelve versions.",
+   "stack": [
+    "Python",
+    "OpenCL",
+    "ffmpeg"
+   ],
+   "code": "https://github.com/hjorven/bad-apple-earth"
+  },
+  {
+   "id": "binary-clock",
+   "name": "Binary Clock",
+   "group": "small",
+   "started": "2026-11",
+   "line": "A clock in binary-coded decimal: one column of lights per digit.",
+   "stack": [
+    "HTML",
+    "JavaScript"
+   ],
+   "play": "https://hjorven.github.io/binaeruhr/",
+   "code": "https://github.com/hjorven/binaeruhr",
+   "run": "git clone https://github.com/hjorven/binaeruhr.git\ncd binaeruhr\npython3 -m http.server 8000",
+   "lang": "Interface in German"
+  },
+  {
+   "id": "du-bleibst",
+   "name": "Du bleibst",
+   "de": true,
+   "group": "small",
+   "started": "2026-10",
+   "line": "Fills the screen with the words “Du bleibst” (“you stay”), scrolling left and right.",
+   "stack": [
+    "HTML",
+    "JavaScript"
+   ],
+   "play": "https://hjorven.github.io/Du-bleibst/",
+   "code": "https://github.com/hjorven/Du-bleibst",
+   "run": "git clone https://github.com/hjorven/Du-bleibst.git\ncd Du-bleibst\npython3 -m http.server 8000"
+  }
+ ]
+}

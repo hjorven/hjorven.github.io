@@ -3,616 +3,401 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jorven · Portfolio, the long version</title>
-<meta name="description" content="Portfolio of Jorven (hjorven): browser games, websites and apps, with install commands for every project.">
-<link rel="canonical" href="https://hjorven.github.io/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
+<title>Jorven – all projects</title>
+<meta name="description" content="19 games, tools and apps from Jorven&#x27;s GitHub, with what each one does, what was hard and the commands to run it.">
 <meta name="theme-color" content="#0f110d">
 <meta name="color-scheme" content="dark">
-<meta name="apple-mobile-web-app-title" content="Jorven">
+<link rel="canonical" href="https://portfolio.jorven.de/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jorven">
-<meta property="og:title" content="Jorven · Portfolio, the long version">
-<meta property="og:description" content="Browser games, websites and apps by Jorven, with install commands for every project.">
-<meta property="og:url" content="https://hjorven.github.io/">
-<meta property="og:image" content="https://hjorven.github.io/og.png">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://portfolio.jorven.de/">
+<meta property="og:title" content="Jorven – all projects">
+<meta property="og:description" content="19 games, tools and apps from Jorven&#x27;s GitHub, with what each one does, what was hard and the commands to run it.">
+<meta property="og:image" content="https://portfolio.jorven.de/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The word Portfolio in huge acid lime letters over contour lines, with Jorven's hand-drawn signature">
+<meta property="og:image:alt" content="INDEX in lime on dark green, with the name Jorven handwritten">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jorven · Portfolio, the long version">
-<meta name="twitter:description" content="Browser games, websites and apps by Jorven, with install commands for every project.">
-<meta name="twitter:image" content="https://hjorven.github.io/og.png">
-<link rel="preload" href="fonts/mona-sans-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/*
-Same design language as jorven.de:
-COLOUR  green-black #0f110d, acid lime #d7ff3c, warm paper #efeee6
-TYPE    Mona Sans heavy and narrow for display, Inter Tight for text, Instrument Serif italic for the spoken parts,
-        Plex Mono only for commands
-PICTURE contour lines and a cursor trail in the hero, a drawn signature, live drawings per project
-*/
-@font-face{font-family:"Mona";src:url(fonts/mona-sans-wdth-wght.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
-@font-face{font-family:"Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--lime:#d7ff3c;--ink:#0f110d;--card:#191c15;--deep:#12140f;--line:#2b3024;--paper:#efeee6;--mute:#8d927f;--soft:#c8cabd;--pad:clamp(16px,3.4vw,48px);--r:clamp(18px,2.2vw,30px);--mono:"Plex Mono",ui-monospace,monospace;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
-body{background:var(--ink);color:var(--paper);font:17px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-::selection{background:var(--lime);color:var(--ink)}
-.d{font-family:"Mona",Impact,sans-serif;font-weight:900;font-stretch:75%;text-transform:uppercase;line-height:.86;letter-spacing:-.015em}
-.s{font-family:"Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
-.cap{font-size:14px;color:var(--mute)}
-.pill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
-.pill.lime{background:var(--lime);color:var(--ink)}
-.pill.lime:hover,.pill.lime:focus-visible{background:var(--paper)}
-.pill.line{border:1.5px solid currentColor}
-.pill.line:hover,.pill.line:focus-visible{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.pill.sm{min-height:38px;padding:0 16px;font-size:15px}
-.pill em{font-style:normal;transition:transform .2s}
-.pill:hover em{transform:translate(2px,-2px)}
-:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-.sig path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-.skip{position:absolute;left:12px;top:-80px;z-index:60;padding:12px 18px;border-radius:99px;background:var(--lime);color:var(--ink);font-weight:700;text-decoration:none}
-.skip:focus{top:12px}
-
-/* bar */
-.bar{position:fixed;inset:12px var(--pad) auto;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
-.bar>*{pointer-events:auto}
-.bar .home{display:flex;align-items:center;justify-content:center;width:56px;height:48px;border-radius:99px;background:var(--lime);color:var(--ink)}
-.bar .home svg{width:40px}
-.bar nav{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(15,17,13,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
-.bar nav a{padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}
-.bar nav a:hover,.bar nav a:focus-visible{background:var(--lime);color:var(--ink)}
-.bar nav a[aria-current]{background:var(--paper);color:var(--ink)}
-@media (max-width:560px){.bar nav a.opt{display:none}.bar nav a{padding:10px 13px}}
-
-/* hero */
-.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-#topo{z-index:0}
-#trail{z-index:1}
-.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(20px,3vw,40px);pointer-events:none}
-.hero .name{font-size:clamp(80px,24vw,480px);color:var(--lime);mix-blend-mode:difference;margin-left:-.03em;white-space:nowrap}
-.hero .sig{position:absolute;z-index:3;left:50%;top:30%;width:min(60vw,820px);transform:translate(-50%,-50%) rotate(-7deg);color:var(--paper);pointer-events:none}
-.hero .sig path{stroke-width:15}
-.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:clamp(16px,2.4vw,30px);pointer-events:auto}
-.hero .row p{font-size:clamp(19px,1.9vw,26px);line-height:1.2;font-weight:600;max-width:26ch;mix-blend-mode:difference;color:var(--paper)}
-.hero .row .acts{display:flex;gap:10px;flex-wrap:wrap}
-.hero .top{position:absolute;z-index:2;top:84px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:16px;pointer-events:none}
-.hero .top span{mix-blend-mode:difference;color:#c9cdbd}
-@media (max-width:700px){
-  .hero .sig{top:38%;width:92vw}
-  .hero .row{flex-direction:column;align-items:flex-start}
-  .hero .top span+span{display:none}
-}
-
-/* note: paper sheet with the numbers and the commands */
-.note{background:var(--paper);color:var(--ink);padding:clamp(80px,11vw,160px) var(--pad) 0;border-radius:var(--r) var(--r) 0 0;position:relative;z-index:2;margin-top:calc(var(--r)*-1)}
-.note .cap{color:#6b6f60;margin-bottom:26px}
-.note p.big{font-family:"Mona",sans-serif;font-weight:700;font-stretch:88%;font-size:clamp(32px,5.6vw,92px);line-height:1;letter-spacing:-.02em;max-width:24ch;text-wrap:balance;position:relative;z-index:0;isolation:isolate}
-.note p.big b{font-weight:900}
-.mark{position:relative;white-space:nowrap}
-.mark svg{position:absolute;left:-4%;top:-12%;width:108%;height:124%;z-index:-1;overflow:visible}
-.mark svg path{fill:none;stroke:var(--lime);stroke-width:26;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1)}
-.in-view .mark svg path{stroke-dashoffset:0}
-.nums{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,40px)}
-.nums div{position:relative}
-.nums b{position:relative;display:block;width:fit-content;font-family:"Mona",sans-serif;font-weight:900;font-stretch:75%;font-size:clamp(44px,4.4vw,68px);line-height:.9}
-.nums span{font-size:14px;color:var(--mute)}
-.nums svg{position:absolute;left:-45%;top:-22%;width:190%;height:150%;overflow:visible;pointer-events:none}
-.nums svg path{fill:none;stroke:var(--lime);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s .3s cubic-bezier(.6,0,.2,1)}
-.in-view .nums svg path{stroke-dashoffset:0}
-.note .nums{margin-top:clamp(40px,6vw,80px)}
-.note .nums span{color:#6b6f60}
-.note .nums svg path{stroke:var(--ink)}
-.marq{overflow:hidden;white-space:nowrap;padding:clamp(50px,7vw,100px) 0 clamp(30px,5vw,70px);margin:0 calc(var(--pad)*-1)}
-.marq .t{display:inline-block;font-size:clamp(64px,10vw,170px);line-height:1;will-change:transform}
-.marq .t span{padding:0 .25em}
-.marq .t i{display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--ink);vertical-align:.18em}
-
-/* terminal: dark card on the paper sheet */
-.run{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,3vw,40px);align-items:end;padding-bottom:clamp(60px,8vw,120px)}
-.run h2{font-size:clamp(48px,6.4vw,104px)}
-.run h2 .s{display:block;font-size:.5em;margin-top:.14em;color:#4c5043}
-.run .hint{margin-top:16px;color:#4c5043;max-width:34ch}
-.run .hint a{font-weight:700}
-.term{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:clamp(16px,2vw,24px)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.tabs button{all:unset;cursor:pointer;padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);font-weight:600;font-size:15px;transition:background .2s,color .2s,border-color .2s}
-.tabs button:hover{border-color:var(--paper)}
-.tabs button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
-.tabs button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-pre{position:relative;background:var(--deep);border:1px solid var(--line);border-radius:calc(var(--r) - 8px);padding:18px 110px 18px 20px;overflow-x:auto;font:14px/1.7 var(--mono);color:var(--paper)}
-pre code{white-space:pre}
-pre code::before{content:""}
-.copy{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;padding:8px 14px;border-radius:99px;background:var(--lime);color:var(--ink);font:700 13px/1 "Inter Tight",sans-serif;transition:background .2s}
-.copy:hover{background:var(--paper)}
-.copy:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
-@media (max-width:900px){.run{grid-template-columns:1fr}}
-@media (max-width:520px){pre{padding:56px 16px 16px;font-size:13px}}
-
-/* section heads */
-.sec{padding:clamp(80px,10vw,140px) var(--pad) 0}
-.sec .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,50px)}
-.sec h2{font-size:clamp(62px,11vw,180px);color:var(--lime)}
-.sec h2 .s{color:var(--paper);font-size:.55em;display:block;margin-top:.12em}
-.sec .hd p{max-width:34ch;color:var(--mute)}
-
-/* featured: stacked cards like the games on jorven.de */
-.stack{display:grid;gap:clamp(40px,8vh,90px)}
-.card{position:sticky;top:76px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);min-height:min(calc(100svh - 100px),720px);padding:clamp(18px,2vw,28px);border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
-.card:nth-child(2){top:90px}.card:nth-child(3){top:104px}.card:nth-child(4){top:118px}
-.card .tx{display:flex;flex-direction:column;gap:20px;padding:clamp(4px,1vw,14px)}
-.card .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.card h3{font-size:clamp(56px,7vw,120px);color:var(--lime);margin-top:auto}
-.card .what{font-size:clamp(17px,1.35vw,20px);max-width:40ch;color:#d9dacd}
-.hard{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}
-.hard .s{font-size:clamp(24px,2.1vw,32px);color:var(--lime)}
-.hard strong{font-size:clamp(18px,1.5vw,22px)}
-.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.card .vis{position:relative;display:block;border-radius:calc(var(--r) - 8px);overflow:hidden;background:var(--deep);min-height:280px;cursor:pointer;text-decoration:none}
-.card .vis canvas{position:absolute;inset:0;width:100%;height:100%}
-.card .vis .cap{position:absolute;left:16px;bottom:14px;right:16px}
-.card .vis .chip{position:absolute;right:14px;top:14px;background:var(--lime);color:var(--ink);font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
-.card .vis:hover .chip{opacity:1;transform:none}
-@media (hover:none){.card .vis .chip{opacity:1;transform:none}}
-@media (max-width:900px){
-  .card{grid-template-columns:1fr;min-height:0;position:relative;top:auto!important}
-  .card .vis{order:-1;height:58vw;max-height:380px}
-  .card h3{margin-top:0}
-}
-
-/* live binary clock */
-.clockcard{margin-top:clamp(40px,8vh,90px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,60px);align-items:center;padding:clamp(22px,3vw,44px);border-radius:var(--r);background:var(--lime);color:var(--ink)}
-.clockcard .cap{color:#3d4a0c}
-.clockcard h3{font-size:clamp(48px,6vw,100px);margin:12px 0 18px}
-.clockcard h3 .s{font-size:.6em}
-.clockcard .pill.line:hover,.clockcard .pill.line:focus-visible{background:var(--ink);color:var(--lime);border-color:var(--ink)}
-.clockcard .pill.ink{background:var(--ink);color:var(--lime)}
-.clockcard .pill.ink:hover,.clockcard .pill.ink:focus-visible{background:var(--paper);color:var(--ink)}
-.clockcard :focus-visible{outline-color:var(--ink)}
-.bin{display:flex;gap:clamp(10px,1.6vw,22px);align-items:flex-end}
-.bin .col{display:flex;flex-direction:column-reverse;gap:clamp(6px,.9vw,12px)}
-.bin .col+.col:nth-child(odd){margin-left:clamp(6px,1.4vw,20px)}
-.bin i{display:block;width:clamp(22px,3vw,40px);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);transition:background .25s}
-.bin i.on{background:var(--ink)}
-.bin i.off{visibility:hidden}
-.clockcard .read{margin-top:16px;font:15px/1 var(--mono);text-align:right}
-@media (max-width:760px){.clockcard{grid-template-columns:1fr}.clockcard .read{text-align:left}}
-
-/* index */
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
-.filters button{all:unset;cursor:pointer;padding:10px 18px;border-radius:99px;border:1.5px solid var(--line);font-weight:600;font-size:15px;transition:background .2s,color .2s,border-color .2s}
-.filters button:hover{border-color:var(--paper)}
-.filters button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
-.filters button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-.werke{list-style:none;border-top:1px solid var(--line)}
-.werke li{border-bottom:1px solid var(--line)}
-.werke li[hidden]{display:none}
-.werke summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2em minmax(0,auto) minmax(0,1fr) auto auto;align-items:baseline;gap:clamp(12px,2vw,28px);padding:clamp(18px,2vw,26px) 4px;transition:color .2s}
-.werke summary::-webkit-details-marker{display:none}
-.werke summary:focus-visible{outline-offset:-3px}
-.werke .n{font:15px/1 var(--mono);color:var(--mute)}
-.werke h3{font-size:clamp(34px,4.4vw,72px);transition:color .2s}
-.werke .desc{color:var(--soft);max-width:44ch}
-.werke .lang{font-size:14px;color:var(--mute)}
-.werke .more{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);font-weight:700;transition:transform .3s,background .2s,color .2s,border-color .2s;align-self:center}
-.werke summary:hover h3,.werke details[open] h3{color:var(--lime)}
-.werke summary:hover .more{border-color:var(--paper)}
-.werke details[open] .more{transform:rotate(45deg);background:var(--lime);border-color:var(--lime);color:var(--ink)}
-.inst{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:0 4px clamp(24px,3vw,36px) calc(3.2em + clamp(12px,2vw,28px))}
-.inst .cap{margin-bottom:10px}
-.inst p{color:var(--soft);max-width:44ch}
-.inst .acts{margin-top:18px}
-@media (max-width:900px){
-  .werke summary{grid-template-columns:2.4em minmax(0,1fr) auto;row-gap:6px}
-  .werke .desc{grid-column:2/3;grid-row:2}
-  .werke .lang{display:none}
-  .werke .more{grid-column:3;grid-row:1/3}
-  .inst{grid-template-columns:1fr;padding-left:4px}
-}
-
-/* what I build: flip tiles like "Other projects" on jorven.de */
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none}
-.tile>div{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.tile .f{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px;transition:transform .5s cubic-bezier(.7,0,.2,1)}
-.tile .f.b{background:var(--lime);color:var(--ink);transform:translateY(101%)}
-.tile>div:hover .f.b{transform:none}
-.tile>div:hover .f.a{transform:translateY(-30%)}
-.tile h3{font-size:clamp(30px,2.8vw,44px);line-height:.92}
-.tile .f.a h3{color:var(--paper)}
-.tile .f.b p{font-size:18px;line-height:1.25;font-weight:600}
-.tile .k{display:flex;justify-content:space-between;gap:10px;font-size:14px}
-.tile .f.a .k{color:var(--mute)}
-.tile .glyph{width:44%;align-self:flex-end;color:var(--lime);opacity:.9}
-@media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.tiles{gap:8px}.tile h3{font-size:clamp(21px,6.4vw,28px);hyphens:auto}.tile .f{padding:16px}}
-@media (hover:none){
-  .tile>div{aspect-ratio:auto}
-  .tile .f{position:relative}
-  .tile .f.b{transform:none;background:transparent;color:var(--paper);padding-top:0}
-  .tile .f.a{padding-bottom:10px}
-  .tile .f.b p{font-size:15px;font-weight:500;color:var(--soft)}
-  .tile .glyph{display:none}
-  .tile .f.b .k{color:var(--lime);margin-top:12px}
-}
-
-/* faq */
-.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.faq details{border:1px solid var(--line);border-radius:var(--r);background:var(--card);transition:background .2s,border-color .2s}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;font-weight:700;font-size:clamp(18px,1.5vw,22px);line-height:1.2}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);transition:transform .3s,background .2s,color .2s,border-color .2s}
-.faq details[open]{border-color:var(--lime)}
-.faq details[open] summary::after{transform:rotate(45deg);background:var(--lime);color:var(--ink);border-color:var(--lime)}
-.faq details p{padding:0 24px 24px;color:var(--soft);max-width:52ch}
-.faq summary:focus-visible{outline-offset:-3px;border-radius:var(--r)}
-@media (max-width:800px){.faq{grid-template-columns:1fr}}
-
-/* contact */
-.contact{position:relative;margin-top:clamp(90px,12vw,170px);padding:clamp(70px,10vw,150px) var(--pad) 30px;border-top:1px solid var(--line);overflow:hidden}
-.contact .sig{color:var(--lime);width:min(96%,1200px);margin:0 auto clamp(20px,4vw,50px);display:block}
-.contact .sig path{stroke-width:11}
-.contact .grid{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.contact h2{font-size:clamp(54px,7vw,110px)}
-.contact h2 .s{color:var(--lime)}
-.contact p{max-width:32ch;color:var(--soft);margin-top:14px}
-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:60px var(--pad) 24px;color:var(--mute);font-size:14px}
-footer nav{display:flex;gap:18px;flex-wrap:wrap}
-footer a{text-decoration:none}
-footer a:hover{color:var(--lime)}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in-view{opacity:1;transform:none}
-.no-js .rv{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none}
-}
-</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Jorven – all projects", "url": "https://portfolio.jorven.de/", "inLanguage": "en", "author": {"@type": "Person", "name": "Jorven", "url": "https://jorven.de/", "sameAs": ["https://github.com/hjorven"]}, "hasPart": [{"@type": "CreativeWork", "name": "Poly Battle", "url": "https://poly.jorven.de/"}, {"@type": "CreativeWork", "name": "Hafenmeister", "url": "https://hafenmeister.jorven.de/"}, {"@type": "CreativeWork", "name": "Warfront", "url": "https://hjorven.github.io/warfront-pages/"}, {"@type": "CreativeWork", "name": "Frostlinie", "url": "https://hjorven.github.io/frostlinie/"}, {"@type": "CreativeWork", "name": "Automation", "url": "https://hjorven.github.io/Automation/"}, {"@type": "CreativeWork", "name": "Satis-FPV", "url": "https://github.com/hjorven/Satis-FPV/tree/feat/project-thread-7blv7j"}, {"@type": "CreativeWork", "name": "Soundtrail", "url": "https://soundtrail.jorven.de/"}, {"@type": "CreativeWork", "name": "Gridscape", "url": "https://hjorven.github.io/gridscape/"}, {"@type": "CreativeWork", "name": "Dither Workshop", "url": "https://hjorven.github.io/dither-werkstatt/"}, {"@type": "CreativeWork", "name": "Schul-Cloud Downloader", "url": "https://hjorven.github.io/schulcloud-downloader/"}, {"@type": "CreativeWork", "name": "Wallpapers", "url": "https://hjorven.github.io/wallpapers/"}, {"@type": "CreativeWork", "name": "Fahrtenbuch", "url": "https://github.com/hjorven/Fahrtenbuch-App"}, {"@type": "CreativeWork", "name": "Satisfactory Server", "url": "https://github.com/hjorven/Satisfactory-Server-App"}, {"@type": "CreativeWork", "name": "RSSI-Locator", "url": "https://github.com/hjorven/RSSI-Locator"}, {"@type": "CreativeWork", "name": "Plattenspieler", "url": "https://github.com/hjorven/spicetify-plattenspieler"}, {"@type": "CreativeWork", "name": "Listening Stats for Android", "url": "https://github.com/hjorven/listening-stats-android-concept"}, {"@type": "CreativeWork", "name": "Bad Apple Earth", "url": "https://github.com/hjorven/bad-apple-earth"}, {"@type": "CreativeWork", "name": "Binary Clock", "url": "https://hjorven.github.io/binaeruhr/"}, {"@type": "CreativeWork", "name": "Du bleibst", "url": "https://hjorven.github.io/Du-bleibst/"}]}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/mona-sans-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/js/early.js?v=c176d1fe1d"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=c176d1fe1d">
 </head>
-<body class="no-js">
-<script>document.body.classList.remove('no-js')</script>
-
-<a class="skip" href="#featured">Skip to content</a>
-
+<body>
+<a class="skip" href="#index">Skip to the index</a>
 <header class="bar">
-  <a class="home" href="#top" aria-label="Jorven, back to top"><svg class="sig" viewBox="-22 -765 2734 910" aria-hidden="true"><path d="M643 -715C638 -710 627 -708 614 -687C601 -666 586 -634 567 -586C548 -538 524 -464 501 -400C478 -336 457 -262 428 -200C399 -138 370 -85 340 -50C310 -15 278 0 245 -5C212 -10 181 -32 160 -70C139 -108 126 -162 127 -220C128 -278 142 -337 168 -390C194 -443 232 -490 281 -520C330 -550 390 -563 452 -558C514 -553 577 -530 635 -492C693 -454 746 -402 789 -338C832 -274 865 -198 887 -119C909 -40 920 42 918 121C916 200 901 275 875 342C849 409 812 468 764 514C716 560 657 594 588 613C519 632 440 637 354 625C268 613 175 584 80 536"/></svg></a>
+  <a class="home" href="https://jorven.de/" aria-label="Jorven, to jorven.de"><svg class="sig" viewBox="-22 -765 2734 910" aria-hidden="true"><path d="M643 -715C638 -710 627 -708 614 -687C601 -666 586 -634 567 -586C548 -538 524 -464 501 -400C478 -336 457 -262 428 -202C399 -142 356 -80 328 -41C300 -1 288 12 258 35C228 57 179 88 145 94C111 101 73 90 54 72C34 55 24 21 28 -9C33 -40 51 -71 82 -110C113 -149 176 -211 214 -243C252 -275 273 -283 309 -302C345 -321 391 -342 428 -356C465 -370 496 -376 529 -384C562 -392 608 -400 624 -403" stroke-width="60"/><path d="M268 -438C260 -444 226 -454 217 -476C208 -498 203 -541 211 -567C219 -593 234 -615 265 -633C296 -651 354 -666 397 -674C440 -682 483 -685 523 -684C563 -683 609 -674 636 -668C663 -662 676 -650 684 -646" stroke-width="60"/><path d="M882 -337C873 -342 850 -369 829 -365C808 -361 778 -337 753 -315C728 -293 699 -259 681 -233C663 -207 654 -187 646 -161C638 -135 621 -101 630 -76C639 -50 673 -15 700 -9C726 -4 760 -24 788 -41C816 -58 848 -82 870 -110C892 -138 908 -185 917 -208C926 -231 924 -233 926 -246C928 -259 929 -278 926 -284C923 -290 903 -281 907 -284C911 -287 934 -301 949 -300C964 -299 981 -300 997 -280C1013 -260 1038 -199 1046 -183" stroke-width="60"/><path d="M1046 -183C1058 -200 1082 -240 1113 -287C1144 -334 1230 -446 1232 -463C1234 -480 1143 -407 1125 -391C1107 -375 1123 -371 1125 -365C1127 -359 1103 -358 1138 -356C1173 -354 1322 -377 1336 -353C1350 -329 1252 -256 1223 -214C1194 -172 1168 -133 1160 -101C1152 -69 1158 -34 1176 -22C1193 -10 1231 -10 1264 -28C1297 -47 1349 -106 1374 -132C1399 -158 1408 -174 1415 -183" stroke-width="60"/><path d="M1416 -183C1430 -198 1486 -252 1504 -274C1521 -296 1517 -302 1520 -312C1522 -322 1523 -330 1516 -337C1510 -344 1493 -353 1482 -356C1470 -359 1453 -356 1447 -356" stroke-width="60"/><path d="M1488 -334C1486 -307 1482 -211 1475 -170C1469 -129 1452 -112 1447 -85C1442 -58 1426 7 1447 -9C1468 -26 1536 -138 1573 -186C1610 -234 1639 -266 1671 -299C1703 -332 1735 -359 1765 -381C1795 -403 1828 -426 1850 -432C1872 -438 1887 -421 1894 -419" stroke-width="60"/><path d="M1834 -170C1848 -177 1891 -198 1916 -211C1941 -224 1968 -233 1985 -249C2002 -265 2016 -289 2020 -306C2024 -323 2019 -342 2007 -350C1995 -358 1977 -366 1948 -356C1919 -346 1858 -304 1831 -287C1804 -270 1800 -268 1784 -252C1768 -236 1747 -211 1733 -192C1720 -173 1708 -156 1702 -139C1696 -122 1693 -104 1696 -88C1698 -72 1700 -57 1718 -44C1735 -31 1763 -9 1800 -9C1836 -9 1908 -32 1938 -44C1968 -56 1964 -67 1982 -82C2000 -97 2028 -118 2045 -135C2062 -152 2077 -175 2083 -183" stroke-width="60"/><path d="M2262 -328C2244 -278 2149 -49 2155 -25C2161 -2 2259 -144 2297 -186C2335 -228 2360 -258 2385 -280C2410 -302 2430 -308 2448 -318C2466 -328 2485 -338 2495 -337C2505 -336 2516 -336 2508 -312C2500 -288 2462 -230 2445 -195C2428 -160 2410 -126 2404 -101C2398 -76 2401 -61 2407 -47C2413 -33 2426 -19 2442 -16C2458 -12 2481 -16 2501 -25C2521 -34 2543 -52 2564 -69C2585 -87 2611 -113 2627 -132C2643 -151 2656 -174 2662 -183" stroke-width="60"/></svg></a>
   <nav aria-label="Sections">
-    <a href="#featured">Featured</a>
-    <a href="#index">Index</a>
-    <a href="#faq" class="opt">FAQ</a>
-    <a href="#contact">Contact</a>
+    <a href="/#index">Index</a>
+    <a href="/#timeline">Timeline</a>
+    <a href="/#stack">Stack</a>
   </nav>
 </header>
 
 <main id="top">
 <section class="hero" aria-label="Intro">
   <canvas id="topo" aria-hidden="true"></canvas>
-  <canvas id="trail" aria-hidden="true"></canvas>
-  <div class="top cap"><span>Portfolio, the long version</span><span>github.com/hjorven</span></div>
-  <svg class="sig" id="sigHero" viewBox="-22 -765 2734 910" aria-hidden="true"><path d="M643 -715C638 -710 627 -708 614 -687C601 -666 586 -634 567 -586C548 -538 524 -464 501 -400C478 -336 457 -262 428 -200C399 -138 370 -85 340 -50C310 -15 278 0 245 -5C212 -10 181 -32 160 -70C139 -108 126 -162 127 -220C128 -278 142 -337 168 -390C194 -443 232 -490 281 -520C330 -550 390 -563 452 -558C514 -553 577 -530 635 -492C693 -454 746 -402 789 -338C832 -274 865 -198 887 -119C909 -40 920 42 918 121C916 200 901 275 875 342C849 409 812 468 764 514C716 560 657 594 588 613C519 632 440 637 354 625C268 613 175 584 80 536"/></svg>
+  <div class="top cap"><span>portfolio.jorven.de</span><span>The long version of <a href="https://jorven.de/">jorven.de</a></span></div>
+  <svg class="sig" id="sigHero" viewBox="-22 -765 2734 910" aria-hidden="true"><path d="M643 -715C638 -710 627 -708 614 -687C601 -666 586 -634 567 -586C548 -538 524 -464 501 -400C478 -336 457 -262 428 -202C399 -142 356 -80 328 -41C300 -1 288 12 258 35C228 57 179 88 145 94C111 101 73 90 54 72C34 55 24 21 28 -9C33 -40 51 -71 82 -110C113 -149 176 -211 214 -243C252 -275 273 -283 309 -302C345 -321 391 -342 428 -356C465 -370 496 -376 529 -384C562 -392 608 -400 624 -403"/><path d="M268 -438C260 -444 226 -454 217 -476C208 -498 203 -541 211 -567C219 -593 234 -615 265 -633C296 -651 354 -666 397 -674C440 -682 483 -685 523 -684C563 -683 609 -674 636 -668C663 -662 676 -650 684 -646"/><path d="M882 -337C873 -342 850 -369 829 -365C808 -361 778 -337 753 -315C728 -293 699 -259 681 -233C663 -207 654 -187 646 -161C638 -135 621 -101 630 -76C639 -50 673 -15 700 -9C726 -4 760 -24 788 -41C816 -58 848 -82 870 -110C892 -138 908 -185 917 -208C926 -231 924 -233 926 -246C928 -259 929 -278 926 -284C923 -290 903 -281 907 -284C911 -287 934 -301 949 -300C964 -299 981 -300 997 -280C1013 -260 1038 -199 1046 -183"/><path d="M1046 -183C1058 -200 1082 -240 1113 -287C1144 -334 1230 -446 1232 -463C1234 -480 1143 -407 1125 -391C1107 -375 1123 -371 1125 -365C1127 -359 1103 -358 1138 -356C1173 -354 1322 -377 1336 -353C1350 -329 1252 -256 1223 -214C1194 -172 1168 -133 1160 -101C1152 -69 1158 -34 1176 -22C1193 -10 1231 -10 1264 -28C1297 -47 1349 -106 1374 -132C1399 -158 1408 -174 1415 -183"/><path d="M1416 -183C1430 -198 1486 -252 1504 -274C1521 -296 1517 -302 1520 -312C1522 -322 1523 -330 1516 -337C1510 -344 1493 -353 1482 -356C1470 -359 1453 -356 1447 -356"/><path d="M1488 -334C1486 -307 1482 -211 1475 -170C1469 -129 1452 -112 1447 -85C1442 -58 1426 7 1447 -9C1468 -26 1536 -138 1573 -186C1610 -234 1639 -266 1671 -299C1703 -332 1735 -359 1765 -381C1795 -403 1828 -426 1850 -432C1872 -438 1887 -421 1894 -419"/><path d="M1834 -170C1848 -177 1891 -198 1916 -211C1941 -224 1968 -233 1985 -249C2002 -265 2016 -289 2020 -306C2024 -323 2019 -342 2007 -350C1995 -358 1977 -366 1948 -356C1919 -346 1858 -304 1831 -287C1804 -270 1800 -268 1784 -252C1768 -236 1747 -211 1733 -192C1720 -173 1708 -156 1702 -139C1696 -122 1693 -104 1696 -88C1698 -72 1700 -57 1718 -44C1735 -31 1763 -9 1800 -9C1836 -9 1908 -32 1938 -44C1968 -56 1964 -67 1982 -82C2000 -97 2028 -118 2045 -135C2062 -152 2077 -175 2083 -183"/><path d="M2262 -328C2244 -278 2149 -49 2155 -25C2161 -2 2259 -144 2297 -186C2335 -228 2360 -258 2385 -280C2410 -302 2430 -308 2448 -318C2466 -328 2485 -338 2495 -337C2505 -336 2516 -336 2508 -312C2500 -288 2462 -230 2445 -195C2428 -160 2410 -126 2404 -101C2398 -76 2401 -61 2407 -47C2413 -33 2426 -19 2442 -16C2458 -12 2481 -16 2501 -25C2521 -34 2543 -52 2564 -69C2585 -87 2611 -113 2627 -132C2643 -151 2656 -174 2662 -183"/></svg>
   <div class="in">
-    <h1 class="d name">Portfolio</h1>
+    <h1 class="d name">Index</h1>
     <div class="row">
-      <p>Games, apps and clocks. With the commands to build each one yourself.</p>
+      <p>19 projects from my GitHub. What each one does, what was hard, and how to run it.</p>
       <div class="acts">
-        <a class="pill lime" href="#featured">See the work <em>&darr;</em></a>
-        <a class="pill line" href="https://hjorven.github.io/Poly-battle-web/">Play Poly Battle <em>&#8599;</em></a>
+        <a class="pill lime" href="#index">Open the index <em aria-hidden="true">&darr;</em></a>
+        <a class="pill line" href="https://jorven.de/">Just the best three <em aria-hidden="true">&nearr;</em></a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="note" aria-label="About">
-  <p class="cap">A few words first</p>
-  <p class="big rv">I build browser <span class="mark">games<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 25 Q50 2 98 25"/></svg></span>, websites and apps for <b>iPhone</b> and <b>Android</b>. Most of it runs right in your browser.</p>
-  <div class="nums rv">
-    <div><b>7</b><span>projects</span></div>
-    <div><b>5<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M58 6C30 2 6 14 8 32C10 52 50 58 78 50C98 44 96 18 74 10C60 5 40 6 30 10"/></svg></b><span>live in the browser</span></div>
-    <div><b>5</b><span>languages</span></div>
+<section class="index" id="index" aria-labelledby="index-h">
+  <div class="head">
+    <h2 class="d" id="index-h">All projects</h2>
+    <p class="cap">12 of them run in the browser. Open a row for the details and the commands. Most of the games are in German.</p>
   </div>
-  <div class="marq" aria-hidden="true"><div class="t s" id="marq"></div></div>
-
-  <div class="run" id="run">
-    <div>
-      <h2 class="d rv">Run it<span class="s">on your own machine</span></h2>
-      <p class="hint">Pick a project, copy the three lines, then open http://localhost:8000. <a href="#index">Commands for every project</a></p>
-    </div>
-    <div class="term">
-      <div class="tabs" role="group" aria-label="Choose a project">
-        <button type="button" aria-pressed="true" data-cmd="git clone https://github.com/hjorven/Poly-battle-web.git&#10;cd Poly-battle-web&#10;python3 -m http.server 8000">Poly Battle</button>
-        <button type="button" aria-pressed="false" data-cmd="git clone https://github.com/hjorven/Du-bleibst.git&#10;cd Du-bleibst&#10;python3 -m http.server 8000">Du bleibst</button>
-        <button type="button" aria-pressed="false" data-cmd="git clone https://github.com/hjorven/binaeruhr.git&#10;cd binaeruhr&#10;python3 -m http.server 8000">Binary Clock</button>
-      </div>
-      <pre><code id="cmd">git clone https://github.com/hjorven/Poly-battle-web.git
+  <div class="filters" role="group" aria-label="Show projects by type" hidden><button class="f" type="button" aria-pressed="true" data-f="all"><span class="n d">19</span><span>All</span></button><button class="f" type="button" aria-pressed="false" data-f="games"><span class="n d">06</span><span>Games</span></button><button class="f" type="button" aria-pressed="false" data-f="tools"><span class="n d">05</span><span>Web tools</span></button><button class="f" type="button" aria-pressed="false" data-f="apps"><span class="n d">05</span><span>Apps and hardware</span></button><button class="f" type="button" aria-pressed="false" data-f="small"><span class="n d">03</span><span>Small things</span></button></div>
+  <p class="vh" id="shown" role="status" aria-live="polite"></p>
+  <div class="list">
+<details class="item" id="poly-battle" data-group="games">
+  <summary>
+    <span class="no">01</span>
+    <span class="nm d">Poly Battle</span>
+    <span class="ln">Turn-based strategy on a hex map in low-poly 3D, inspired by Polytopia.</span>
+    <span class="mo cap">Oct 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">12 tribes, 25 units you can train and 45 technologies. Play against the AI, hotseat on one device, or online with 2 to 5 players. 13 campaign missions and a daily challenge with a leaderboard.</p><p class="hard"><span class="s">The hard part:</span> The 3D models. There are no model files: every unit, building and landmark is built in code from Three.js boxes, cylinders and cones. Geometries are cached by size and materials shared per colour so a full map stays smooth on a phone.</p><div class="acts"><a class="pill lime" href="https://poly.jorven.de/">Play <span class="vh">Poly Battle</span><em aria-hidden="true">&nearr;</em></a><a class="pill line" href="https://github.com/hjorven/Poly-battle-web">Code <span class="vh">of Poly Battle</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Oct 2026</dd><dt>Type</dt><dd>Games</dd><dt>Stack</dt><dd>JavaScript, Three.js, Supabase, Playwright</dd><dt>Language</dt><dd>Game text in German</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Poly Battle"><code>git clone https://github.com/hjorven/Poly-battle-web.git
 cd Poly-battle-web
-python3 -m http.server 8000</code><button class="copy" type="button">Copy</button></pre>
-    </div>
+npm install
+npm run serve</code></pre></div></div>
   </div>
-</section>
-
-<section class="sec" id="featured">
-  <div class="hd">
-    <h2 class="d rv">Featured<span class="s">four things I'm proud of</span></h2>
-    <a class="pill line" href="https://github.com/hjorven?tab=repositories">All repositories <em>&#8599;</em></a>
+</details>
+<details class="item" id="hafenmeister" data-group="games">
+  <summary>
+    <span class="no">02</span>
+    <span class="nm d"><span lang="de">Hafenmeister</span></span>
+    <span class="ln">A cosy 3D builder: grow a jetty on a dune lake into a seaport.</span>
+    <span class="mo cap">Nov 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">Boats come in from the sea, you give each one a berth and collect the mooring fee. 8 stages, 15 coasts and 68 boat stories. Runs on PC, tablet and phone, and offline as a web app.</p><p class="hard"><span class="s">The hard part:</span> The rendering. A full harbour has more than 100 boats, which meant about 1,800 draw calls per frame on a phone. Each boat now switches between three levels of detail by its size on screen, and distant boats are batched into two draw calls.</p><div class="acts"><a class="pill lime" href="https://hafenmeister.jorven.de/">Play <span class="vh">Hafenmeister</span><em aria-hidden="true">&nearr;</em></a><a class="pill line" href="https://github.com/hjorven/hafenmeister">Code <span class="vh">of Hafenmeister</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Nov 2026</dd><dt>Type</dt><dd>Games</dd><dt>Stack</dt><dd>JavaScript, Three.js</dd><dt>Language</dt><dd>Game text in German</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Hafenmeister"><code>git clone https://github.com/hjorven/hafenmeister.git
+cd hafenmeister
+python3 -m http.server 8000 -d web</code></pre></div></div>
   </div>
-  <div class="stack">
-
-    <article class="card">
-      <div class="tx">
-        <div class="head cap"><span>Strategy, JavaScript</span><span>No. I &middot; live</span></div>
-        <h3 class="d">Poly Battle</h3>
-        <p class="what">Turn-based conquest on a world of hexagons, in low-poly 3D. Against AI opponents with their own personality, on one device or online.</p>
-        <div class="nums">
-          <div><b>12</b><span>tribes</span></div>
-          <div><b>27</b><span>units</span></div>
-          <div><b>45<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M58 6C30 2 6 14 8 32C10 52 50 58 78 50C98 44 96 18 74 10C60 5 40 6 30 10"/></svg></b><span>technologies</span></div>
-        </div>
-        <p class="hard"><span class="s">Runs on:</span><strong>PC, tablet and phone.</strong></p>
-        <div class="acts"><a class="pill lime" href="https://hjorven.github.io/Poly-battle-web/">Play <em>&#8599;</em></a><a class="pill line" href="https://github.com/hjorven/Poly-battle-web">Code <em>&#8599;</em></a></div>
-      </div>
-      <a class="vis" href="https://hjorven.github.io/Poly-battle-web/" tabindex="-1" aria-hidden="true"><canvas data-vis="poly"></canvas><span class="cap">Hex tiles rising and falling, like turns</span><span class="chip">Play &#8599;</span></a>
-    </article>
-
-    <article class="card">
-      <div class="tx">
-        <div class="head cap"><span>Collection, Python</span><span>No. VII &middot; live</span></div>
-        <h3 class="d">Wallpapers</h3>
-        <p class="what">A growing collection of engraved and generated iPad wallpapers. Filter by theme and colour, each one in landscape and portrait, with a ZIP per theme.</p>
-        <div class="nums">
-          <div><b>22</b><span>themes</span></div>
-          <div><b>222<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M58 6C30 2 6 14 8 32C10 52 50 58 78 50C98 44 96 18 74 10C60 5 40 6 30 10"/></svg></b><span>images</span></div>
-          <div><b>2</b><span>orientations</span></div>
-        </div>
-        <p class="hard"><span class="s">Made with:</span><strong>NumPy and a lot of patience.</strong></p>
-        <div class="acts"><a class="pill lime" href="https://hjorven.github.io/wallpapers/">Open <em>&#8599;</em></a><a class="pill line" href="https://github.com/hjorven/wallpapers">Code <em>&#8599;</em></a></div>
-      </div>
-      <a class="vis" href="https://hjorven.github.io/wallpapers/" tabindex="-1" aria-hidden="true"><canvas data-vis="walls"></canvas><span class="cap">Three frames, the terrain keeps moving</span><span class="chip">Open &#8599;</span></a>
-    </article>
-
-    <article class="card">
-      <div class="tx">
-        <div class="head cap"><span>Tool, JavaScript</span><span>No. VI &middot; live</span></div>
-        <h3 class="d">Dither Workshop</h3>
-        <p class="what">1-bit dither and ASCII art editor in the browser. Turn any image into dots, blocks, Braille or characters, paint by hand, export PNG, SVG or text.</p>
-        <div class="nums">
-          <div><b>4<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M58 6C30 2 6 14 8 32C10 52 50 58 78 50C98 44 96 18 74 10C60 5 40 6 30 10"/></svg></b><span>styles</span></div>
-          <div><b>3</b><span>export formats</span></div>
-        </div>
-        <p class="hard"><span class="s">Install:</span><strong>nothing, it runs in the tab.</strong></p>
-        <div class="acts"><a class="pill lime" href="https://hjorven.github.io/dither-werkstatt/">Open <em>&#8599;</em></a><a class="pill line" href="https://github.com/hjorven/dither-werkstatt">Code <em>&#8599;</em></a></div>
-      </div>
-      <a class="vis" href="https://hjorven.github.io/dither-werkstatt/" tabindex="-1" aria-hidden="true"><canvas data-vis="dither"></canvas><span class="cap">A sphere in 1 bit, the light walks around it</span><span class="chip">Open &#8599;</span></a>
-    </article>
-
-    <article class="card">
-      <div class="tx">
-        <div class="head cap"><span>iPhone app, Swift</span><span>No. IV &middot; repository</span></div>
-        <h3 class="d">Satisfactory Server</h3>
-        <p class="what">Native SwiftUI iPhone app for your own Satisfactory dedicated server: overview, power monitoring and controls. It finds the server on your Wi-Fi by itself.</p>
-        <div class="nums">
-          <div><b>0<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M58 6C30 2 6 14 8 32C10 52 50 58 78 50C98 44 96 18 74 10C60 5 40 6 30 10"/></svg></b><span>Macs needed</span></div>
-          <div><b>1</b><span>SideStore source</span></div>
-        </div>
-        <p class="hard"><span class="s">Built on:</span><strong>GitHub Actions.</strong></p>
-        <div class="acts"><a class="pill lime" href="https://github.com/hjorven/Satisfactory-Server-App">Code <em>&#8599;</em></a><a class="pill line" href="#n4">Install <em>&darr;</em></a></div>
-      </div>
-      <a class="vis" href="https://github.com/hjorven/Satisfactory-Server-App" tabindex="-1" aria-hidden="true"><canvas data-vis="power"></canvas><span class="cap">Power use of the factory, live</span><span class="chip">Code &#8599;</span></a>
-    </article>
-
+</details>
+<details class="item" id="warfront" data-group="games">
+  <summary>
+    <span class="no">03</span>
+    <span class="nm d">Warfront</span>
+    <span class="ln">A rebuild of OpenFront.io on a world map, against five bot nations.</span>
+    <span class="mo cap">Nov 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">Take land, build cities, ports and factories, run trains and trade ships, make and break alliances. You win by owning all 1,520 land tiles.</p><p class="hard"><span class="s">The hard part:</span> OpenFront is played on far bigger maps with real people. Warfront has 4,608 tiles and five bots, so every range and timer had to be scaled down until the game still felt the same: trains reach 12 tiles instead of 100, warships 20 instead of 130.</p><div class="acts"><a class="pill lime" href="https://hjorven.github.io/warfront-pages/">Play <span class="vh">Warfront</span><em aria-hidden="true">&nearr;</em></a><a class="pill line" href="https://github.com/hjorven/warfront-pages">Code <span class="vh">of Warfront</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Nov 2026</dd><dt>Type</dt><dd>Games</dd><dt>Stack</dt><dd>JavaScript, Canvas 2D</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Warfront"><code>git clone https://github.com/hjorven/warfront-pages.git
+cd warfront-pages
+python3 -m http.server 8000</code></pre></div></div>
   </div>
-
-  <div class="clockcard rv" role="region" aria-label="Live binary clock">
-    <div>
-      <p class="cap">No. II &middot; running right now</p>
-      <h3 class="d">Binary <span class="s">clock</span></h3>
-      <div class="acts"><a class="pill ink" href="https://hjorven.github.io/binaeruhr/">Open the clock <em>&#8599;</em></a><a class="pill line" href="https://github.com/hjorven/binaeruhr">Code <em>&#8599;</em></a></div>
-    </div>
-    <div>
-      <div class="bin" id="bin" aria-hidden="true"></div>
-      <p class="read" id="read" aria-live="off">--:--:--</p>
-    </div>
+</details>
+<details class="item" id="frostlinie" data-group="games">
+  <summary>
+    <span class="no">04</span>
+    <span class="nm d"><span lang="de">Frostlinie</span></span>
+    <span class="ln">A small turn-based tactics game in 2D: a squad of three on a polar station.</span>
+    <span class="mo cap">Nov 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">Three sectors of a station that has stopped answering, two actions per turn, and an AI that plays the other side. Rules, maps and game state have their own tests.</p><div class="acts"><a class="pill lime" href="https://hjorven.github.io/frostlinie/">Play <span class="vh">Frostlinie</span><em aria-hidden="true">&nearr;</em></a><a class="pill line" href="https://github.com/hjorven/frostlinie">Code <span class="vh">of Frostlinie</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Nov 2026</dd><dt>Type</dt><dd>Games</dd><dt>Stack</dt><dd>JavaScript, Canvas 2D, node:test</dd><dt>Language</dt><dd>Game text in German</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Frostlinie"><code>git clone https://github.com/hjorven/frostlinie.git
+cd frostlinie
+npm run serve</code></pre></div></div>
   </div>
-</section>
-
-<section class="sec" id="index">
-  <div class="hd">
-    <h2 class="d rv">Index<span class="s">every project, with commands</span></h2>
-    <p>Tap a row to see how to install it. The numbers match the cards above.</p>
+</details>
+<details class="item" id="automation" data-group="games">
+  <summary>
+    <span class="no">05</span>
+    <span class="nm d">Automation</span>
+    <span class="ln">A factory game for the iPad: mine, put it on belts, process it, deliver it.</span>
+    <span class="mo cap">Oct 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">Started in 2D with PixiJS and moved to low-poly 3D with Three.js. Belts and items are instanced meshes, so many moving items can be drawn at once. A prototype, worked on over four days in October.</p><div class="acts"><a class="pill lime" href="https://hjorven.github.io/Automation/">Play <span class="vh">Automation</span><em aria-hidden="true">&nearr;</em></a><a class="pill line" href="https://github.com/hjorven/Automation">Code <span class="vh">of Automation</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Oct 2026</dd><dt>Type</dt><dd>Games</dd><dt>Stack</dt><dd>TypeScript, Three.js, Vite, Vitest</dd><dt>Language</dt><dd>Game text in German</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Automation"><code>git clone https://github.com/hjorven/Automation.git
+cd Automation
+npm install
+npm run dev</code></pre></div></div>
   </div>
-  <div class="filters" role="group" aria-label="Filter by type">
-    <button type="button" aria-pressed="true" data-f="all">All</button>
-    <button type="button" aria-pressed="false" data-f="game">Games</button>
-    <button type="button" aria-pressed="false" data-f="web">Web</button>
-    <button type="button" aria-pressed="false" data-f="app">Apps</button>
-    <button type="button" aria-pressed="false" data-f="tool">Tools</button>
+</details>
+<details class="item" id="satis-fpv" data-group="games">
+  <summary>
+    <span class="no">06</span>
+    <span class="nm d">Satis-FPV</span>
+    <span class="ln">An FPV drone mod for Satisfactory, flown with a real radio controller.</span>
+    <span class="mo cap">Oct 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">Acro, angle and horizon modes, Betaflight rates and PID tuning, a LiPo battery that sags under load, and radio range with failsafe. A radio such as a Radiomaster Pocket works as a USB joystick. The work is on a branch; main only has the README.</p><div class="acts"><a class="pill line" href="https://github.com/hjorven/Satis-FPV/tree/feat/project-thread-7blv7j">Code <span class="vh">of Satis-FPV</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Oct 2026</dd><dt>Type</dt><dd>Games</dd><dt>Stack</dt><dd>C++, Unreal Engine, SML</dd></dl></div>
   </div>
-  <ol class="werke">
-    <li data-k="game" id="n1">
-      <details>
-        <summary><span class="n">I</span><h3 class="d">Poly Battle</h3><span class="desc">Turn-based hex strategy in low-poly 3D</span><span class="lang">JavaScript</span><span class="more" aria-hidden="true">+</span></summary>
-        <div class="inst">
-          <div>
-            <p class="cap">Installation</p>
-            <pre><code>git clone https://github.com/hjorven/Poly-battle-web.git
-cd Poly-battle-web
-python3 -m http.server 8000</code><button class="copy" type="button">Copy</button></pre>
-          </div>
-          <div>
-            <p>Then open http://localhost:8000 (or run npm run serve, which serves it on port 8080). AI games, hotseat and the campaign run without a server; online matches use Supabase.</p>
-            <div class="acts"><a class="pill lime sm" href="https://hjorven.github.io/Poly-battle-web/">Open live <em>&#8599;</em></a><a class="pill line sm" href="https://github.com/hjorven/Poly-battle-web">Repository <em>&#8599;</em></a></div>
-          </div>
-        </div>
-      </details>
-    </li>
-    <li data-k="web" id="n2">
-      <details>
-        <summary><span class="n">II</span><h3 class="d">Binary Clock</h3><span class="desc">Time in ones and zeros, with date and options</span><span class="lang">HTML</span><span class="more" aria-hidden="true">+</span></summary>
-        <div class="inst">
-          <div>
-            <p class="cap">Installation</p>
-            <pre><code>git clone https://github.com/hjorven/binaeruhr.git
-cd binaeruhr
-python3 -m http.server 8000</code><button class="copy" type="button">Copy</button></pre>
-          </div>
-          <div>
-            <p>Then open http://localhost:8000. Or just double-click index.html.</p>
-            <div class="acts"><a class="pill lime sm" href="https://hjorven.github.io/binaeruhr/">Open live <em>&#8599;</em></a><a class="pill line sm" href="https://github.com/hjorven/binaeruhr">Repository <em>&#8599;</em></a></div>
-          </div>
-        </div>
-      </details>
-    </li>
-    <li data-k="web" id="n3">
-      <details>
-        <summary><span class="n">III</span><h3 class="d">Du bleibst</h3><span class="desc">Full-screen scrolling text for iPad and desktop</span><span class="lang">HTML</span><span class="more" aria-hidden="true">+</span></summary>
-        <div class="inst">
-          <div>
-            <p class="cap">Installation</p>
-            <pre><code>git clone https://github.com/hjorven/Du-bleibst.git
-cd Du-bleibst
-python3 -m http.server 8000</code><button class="copy" type="button">Copy</button></pre>
-          </div>
-          <div>
-            <p>Then open http://localhost:8000. Tap the screen to go full screen. On an iPad you can add the page to your home screen.</p>
-            <div class="acts"><a class="pill lime sm" href="https://hjorven.github.io/Du-bleibst/">Open live <em>&#8599;</em></a><a class="pill line sm" href="https://github.com/hjorven/Du-bleibst">Repository <em>&#8599;</em></a></div>
-          </div>
-        </div>
-      </details>
-    </li>
-    <li data-k="app" id="n4">
-      <details>
-        <summary><span class="n">IV</span><h3 class="d">Satisfactory Server App</h3><span class="desc">SwiftUI iPhone app: power monitoring and controls for your own server</span><span class="lang">Swift</span><span class="more" aria-hidden="true">+</span></summary>
-        <div class="inst">
-          <div>
-            <p class="cap">SideStore source</p>
-            <pre><code>https://raw.githubusercontent.com/hjorven/Satisfactory-Server-App/main/apps.json</code><button class="copy" type="button">Copy</button></pre>
-          </div>
-          <div>
-            <p>Without a Mac: set up SideStore with a free Apple ID, add this address under Sources and install the app “Satisfactory”. With a Mac: brew install xcodegen, then xcodegen generate.</p>
-            <div class="acts"><a class="pill line sm" href="https://github.com/hjorven/Satisfactory-Server-App">Repository <em>&#8599;</em></a></div>
-          </div>
-        </div>
-      </details>
-    </li>
-    <li data-k="app" id="n5">
-      <details>
-        <summary><span class="n">V</span><h3 class="d">Listening Stats</h3><span class="desc">Android app for listening stats from Last.fm and stats.fm</span><span class="lang">Kotlin</span><span class="more" aria-hidden="true">+</span></summary>
-        <div class="inst">
-          <div>
-            <p class="cap">Installation</p>
-            <pre><code>git clone https://github.com/hjorven/listening-stats-android-concept.git
-cd listening-stats-android-concept
-export JAVA_HOME=/path/to/jdk17
-export ANDROID_HOME=/path/to/android-sdk
-./gradlew assembleDebug</code><button class="copy" type="button">Copy</button></pre>
-          </div>
-          <div>
-            <p>Adjust both paths to your system. The APK ends up in app/build/outputs/apk/debug/app-debug.apk. Requires a Last.fm API key.</p>
-            <div class="acts"><a class="pill line sm" href="https://github.com/hjorven/listening-stats-android-concept">Repository <em>&#8599;</em></a></div>
-          </div>
-        </div>
-      </details>
-    </li>
-    <li data-k="tool" id="n6">
-      <details>
-        <summary><span class="n">VI</span><h3 class="d">Dither Workshop</h3><span class="desc">1-bit dither and ASCII art editor: convert images, paint by hand, export PNG, SVG or text</span><span class="lang">JavaScript</span><span class="more" aria-hidden="true">+</span></summary>
-        <div class="inst">
-          <div>
-            <p class="cap">Run locally</p>
-            <pre><code>git clone https://github.com/hjorven/dither-werkstatt.git
+</details>
+<details class="item" id="soundtrail" data-group="tools">
+  <summary>
+    <span class="no">07</span>
+    <span class="nm d">Soundtrail</span>
+    <span class="ln">Your listening stats from stats.fm, Last.fm, ListenBrainz or a Spotify export.</span>
+    <span class="mo cap">May 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">Top tracks, artists, albums and genres, listening times by hour and weekday, and share cards. No account and no server of its own: requests go straight from the browser to the source. Built on Listening Stats by Xndr.</p><p class="hard"><span class="s">The hard part:</span> Getting four APIs to fill one dashboard. Each fails in its own way. Last.fm reports rate limits inside a normal HTTP 200 response, and ListenBrainz can answer 204 while it hasn&#x27;t computed someone&#x27;s stats yet.</p><div class="acts"><a class="pill lime" href="https://soundtrail.jorven.de/">Open <span class="vh">Soundtrail</span><em aria-hidden="true">&nearr;</em></a><a class="pill line" href="https://github.com/hjorven/soundtrail">Code <span class="vh">of Soundtrail</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>May 2026</dd><dt>Type</dt><dd>Web tools</dd><dt>Stack</dt><dd>TypeScript, React, esbuild, IndexedDB</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Soundtrail"><code>git clone https://github.com/hjorven/soundtrail.git
+cd soundtrail
+pnpm install
+pnpm build:web
+python3 -m http.server 8000 -d dist-web</code></pre></div></div>
+  </div>
+</details>
+<details class="item" id="gridscape" data-group="tools">
+  <summary>
+    <span class="no">08</span>
+    <span class="nm d">Gridscape</span>
+    <span class="ln">Turns any GitHub profile into a 3D skyline of its contributions.</span>
+    <span class="mo cap">Nov 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">One building per day of the contribution calendar, for the last year or any year back to 2008. Streaks, top languages, a share card and a README badge.</p><p class="hard"><span class="s">The hard part:</span> A year is 53 weeks wide and 7 days deep, and it has to fit a wide monitor and an upright phone. The camera runs a binary search for the closest distance where the whole city stays on screen, and on portrait screens it looks down the long axis.</p><div class="acts"><a class="pill lime" href="https://hjorven.github.io/gridscape/">Open <span class="vh">Gridscape</span><em aria-hidden="true">&nearr;</em></a><a class="pill line" href="https://github.com/hjorven/gridscape">Code <span class="vh">of Gridscape</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Nov 2026</dd><dt>Type</dt><dd>Web tools</dd><dt>Stack</dt><dd>JavaScript, Three.js, GitHub API</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Gridscape"><code>git clone https://github.com/hjorven/gridscape.git
+cd gridscape
+python3 -m http.server 8000</code></pre></div></div>
+  </div>
+</details>
+<details class="item" id="dither" data-group="tools">
+  <summary>
+    <span class="no">09</span>
+    <span class="nm d">Dither Workshop</span>
+    <span class="ln">Turns images into Braille, block or ASCII art that you can keep drawing on.</span>
+    <span class="mo cap">Nov 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">7 character sets, 8 dithering methods and 8 drawing tools. Export as text, PNG or SVG. Images never leave the browser.</p><p class="hard"><span class="s">The hard part:</span> Drawing single dots in three character sets that split a cell differently (Braille 2 × 4, quarter blocks 2 × 2, half blocks 1 × 2). Every character becomes one 8-bit mask on a shared grid, so the tools only flip bits.</p><div class="acts"><a class="pill lime" href="https://hjorven.github.io/dither-werkstatt/">Open <span class="vh">Dither Workshop</span><em aria-hidden="true">&nearr;</em></a><a class="pill line" href="https://github.com/hjorven/dither-werkstatt">Code <span class="vh">of Dither Workshop</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Nov 2026</dd><dt>Type</dt><dd>Web tools</dd><dt>Stack</dt><dd>JavaScript, Canvas 2D</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Dither Workshop"><code>git clone https://github.com/hjorven/dither-werkstatt.git
 cd dither-werkstatt
-python3 -m http.server 8000</code><button class="copy" type="button">Copy</button></pre>
-          </div>
-          <div>
-            <p>Then open http://localhost:8000. Or use it directly in the browser, nothing to install.</p>
-            <div class="acts"><a class="pill lime sm" href="https://hjorven.github.io/dither-werkstatt/">Open live <em>&#8599;</em></a><a class="pill line sm" href="https://github.com/hjorven/dither-werkstatt">Repository <em>&#8599;</em></a></div>
-          </div>
-        </div>
-      </details>
-    </li>
-    <li data-k="web" id="n7">
-      <details>
-        <summary><span class="n">VII</span><h3 class="d">Wallpapers</h3><span class="desc">Engraved and generated iPad wallpapers in 22 themes, with filters and ZIP downloads</span><span class="lang">Python</span><span class="more" aria-hidden="true">+</span></summary>
-        <div class="inst">
-          <div>
-            <p class="cap">Run locally</p>
-            <pre><code>git clone https://github.com/hjorven/wallpapers.git
+python3 -m http.server 8000</code></pre></div></div>
+  </div>
+</details>
+<details class="item" id="schulcloud" data-group="tools">
+  <summary>
+    <span class="no">10</span>
+    <span class="nm d">Schul-Cloud Downloader</span>
+    <span class="ln">Downloads all your course files from the Brandenburg Schul-Cloud in one go.</span>
+    <span class="mo cap">Nov 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">Sorted by course, topic and board, with filters for course, date and file type. A second run only fetches new files. Works as a command-line tool or in the browser, and it only reads.</p><div class="acts"><a class="pill lime" href="https://hjorven.github.io/schulcloud-downloader/">Open <span class="vh">Schul-Cloud Downloader</span><em aria-hidden="true">&nearr;</em></a><a class="pill line" href="https://github.com/hjorven/schulcloud-downloader">Code <span class="vh">of Schul-Cloud Downloader</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Nov 2026</dd><dt>Type</dt><dd>Web tools</dd><dt>Stack</dt><dd>Python, JavaScript</dd><dt>Language</dt><dd>Interface in German</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Schul-Cloud Downloader"><code>git clone https://github.com/hjorven/schulcloud-downloader.git
+cd schulcloud-downloader
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+sc-dl web</code></pre></div></div>
+  </div>
+</details>
+<details class="item" id="wallpapers" data-group="tools">
+  <summary>
+    <span class="no">11</span>
+    <span class="nm d">Wallpapers</span>
+    <span class="ln">22 themes of wallpapers for the iPad, most of them drawn by code.</span>
+    <span class="mo cap">Nov 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">Every theme except one is a Python script with numpy and Pillow. The page runs the same scripts in the browser through Pyodide, so a wallpaper can be rendered for any screen size instead of cropped.</p><div class="acts"><a class="pill lime" href="https://hjorven.github.io/wallpapers/">Open <span class="vh">Wallpapers</span><em aria-hidden="true">&nearr;</em></a><a class="pill line" href="https://github.com/hjorven/wallpapers">Code <span class="vh">of Wallpapers</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Nov 2026</dd><dt>Type</dt><dd>Web tools</dd><dt>Stack</dt><dd>Python, numpy, Pillow, Pyodide</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Wallpapers"><code>git clone https://github.com/hjorven/wallpapers.git
 cd wallpapers
-python3 -m http.server 8000</code><button class="copy" type="button">Copy</button></pre>
-          </div>
-          <div>
-            <p>Then open http://localhost:8000. To render a theme yourself: pip install numpy pillow, then python3 tools/gen/run.py terrazzo.</p>
-            <div class="acts"><a class="pill lime sm" href="https://hjorven.github.io/wallpapers/">Open live <em>&#8599;</em></a><a class="pill line sm" href="https://github.com/hjorven/wallpapers">Repository <em>&#8599;</em></a></div>
-          </div>
-        </div>
-      </details>
-    </li>
-  </ol>
+python3 -m http.server 8000</code></pre></div></div>
+  </div>
+</details>
+<details class="item" id="fahrtenbuch" data-group="apps">
+  <summary>
+    <span class="no">12</span>
+    <span class="nm d"><span lang="de">Fahrtenbuch</span></span>
+    <span class="ln">A trip log for my family&#x27;s three cars, with iPhone and Android apps and a home server.</span>
+    <span class="mo cap">Nov 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">GPS trips in the background, receipts read from a photo on the phone, cost per kilometre and who owes whom each month. The phones sync through PocketBase on a Raspberry Pi, and a small ESP32 display next to it shows the numbers.</p><p class="hard"><span class="s">The hard part:</span> Keeping three phones in sync when any of them can be offline for days. Every record gets its ID on the phone, nothing is ever hard-deleted, and the odometer can only go up through the server.</p><div class="acts"><a class="pill line" href="https://github.com/hjorven/Fahrtenbuch-App">Code <span class="vh">of Fahrtenbuch</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Nov 2026</dd><dt>Type</dt><dd>Apps and hardware</dd><dt>Stack</dt><dd>Swift, Kotlin, PocketBase, C++</dd><dt>Language</dt><dd>App text in German</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Fahrtenbuch"><code>git clone -b server https://github.com/hjorven/Fahrtenbuch-App.git
+cd Fahrtenbuch-App/server
+docker compose up -d</code></pre></div></div>
+  </div>
+</details>
+<details class="item" id="satisfactory" data-group="apps">
+  <summary>
+    <span class="no">13</span>
+    <span class="nm d">Satisfactory Server</span>
+    <span class="ln">An iPhone app to check and control a Satisfactory dedicated server.</span>
+    <span class="mo cap">Oct 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">Power chart, players, map, save games, backups and scheduled restarts, plus home and lock screen widgets. It talks to a web service that runs next to the game server, which is not public.</p><p class="hard"><span class="s">The hard part:</span> There is no Mac. The Xcode project is generated from a YAML file, every build runs on a GitHub Actions macOS runner without signing, and SideStore signs the app on the phone.</p><div class="acts"><a class="pill line" href="https://github.com/hjorven/Satisfactory-Server-App">Code <span class="vh">of Satisfactory Server</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Oct 2026</dd><dt>Type</dt><dd>Apps and hardware</dd><dt>Stack</dt><dd>Swift, SwiftUI, XcodeGen, GitHub Actions</dd><dt>Language</dt><dd>App text in German</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Satisfactory Server"><code>git clone https://github.com/hjorven/Satisfactory-Server-App.git
+cd Satisfactory-Server-App
+brew install xcodegen
+xcodegen generate
+open SatisfactoryServerApp.xcodeproj</code></pre></div></div>
+  </div>
+</details>
+<details class="item" id="rssi" data-group="apps">
+  <summary>
+    <span class="no">14</span>
+    <span class="nm d">RSSI-Locator</span>
+    <span class="ln">Finds devices at home from their radio signal, using two or more Pico boards.</span>
+    <span class="mo cap">Oct 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">Each node scans for Bluetooth and Wi-Fi signals and sends their strength to a small Python server, which turns it into a position on a floor map. Expect 1 to 3 metres indoors.</p><p class="hard"><span class="s">The hard part:</span> One reading jumps by 5 to 10 dB when someone walks past. The server uses the median of the last 7 readings and shows every position with an honest 95% error ellipse.</p><div class="acts"><a class="pill line" href="https://github.com/hjorven/RSSI-Locator">Code <span class="vh">of RSSI-Locator</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Oct 2026</dd><dt>Type</dt><dd>Apps and hardware</dd><dt>Stack</dt><dd>Python, FastAPI, MicroPython</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for RSSI-Locator"><code>git clone https://github.com/hjorven/RSSI-Locator.git
+cd RSSI-Locator/server
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8099
+# in a second terminal, from the repository root:
+server/.venv/bin/python tools/simulate_nodes.py --nodes A,B,C --devices 8</code></pre></div></div>
+  </div>
+</details>
+<details class="item" id="plattenspieler" data-group="apps">
+  <summary>
+    <span class="no">15</span>
+    <span class="nm d"><span lang="de">Plattenspieler</span></span>
+    <span class="ln">A turntable look for Spotify: the album art spins as a vinyl record.</span>
+    <span class="mo cap">Jul 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">33⅓, 45 or 78 RPM, a tonearm that follows the song and a peak meter. A Spicetify custom app for the Spotify desktop client.</p><p class="hard"><span class="s">The hard part:</span> Spotify only reports the playback position every few hundred milliseconds. The app extrapolates from the last report on every frame, and a damped spring pulls the arm towards it so it glides and never overshoots.</p><div class="acts"><a class="pill line" href="https://github.com/hjorven/spicetify-plattenspieler">Code <span class="vh">of Plattenspieler</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Jul 2026</dd><dt>Type</dt><dd>Apps and hardware</dd><dt>Stack</dt><dd>TypeScript, React, Spicetify</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Plattenspieler"><code>curl -fsSL https://raw.githubusercontent.com/hjorven/spicetify-plattenspieler/master/install.sh | bash</code></pre></div></div>
+  </div>
+</details>
+<details class="item" id="listening-android" data-group="apps">
+  <summary>
+    <span class="no">16</span>
+    <span class="nm d">Listening Stats for Android</span>
+    <span class="ln">An Android app for listening stats from Last.fm and stats.fm.</span>
+    <span class="mo cap">May 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">Top lists, listening times and a calendar heatmap, with album art from Deezer when the other sources have none. I made it to learn Kotlin and Jetpack Compose.</p><div class="acts"><a class="pill line" href="https://github.com/hjorven/listening-stats-android-concept">Code <span class="vh">of Listening Stats for Android</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>May 2026</dd><dt>Type</dt><dd>Apps and hardware</dd><dt>Stack</dt><dd>Kotlin, Jetpack Compose</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Listening Stats for Android"><code>git clone https://github.com/hjorven/listening-stats-android-concept.git
+cd listening-stats-android-concept
+./gradlew assembleDebug</code></pre></div></div>
+  </div>
+</details>
+<details class="item" id="bad-apple" data-group="small">
+  <summary>
+    <span class="no">17</span>
+    <span class="nm d">Bad Apple Earth</span>
+    <span class="ln">The Bad Apple!! video, rebuilt from real Sentinel-2 satellite images.</span>
+    <span class="mo cap">Nov 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><p class="about">Bright parts of the video are drawn with bright land like sand, dark parts with forest and deep water. 147 scenes from 38 regions, matched on the GPU.</p><p class="hard"><span class="s">The hard part:</span> Keeping the figure readable without turning the satellite images into grey paint. It took twelve versions.</p><div class="acts"><a class="pill line" href="https://github.com/hjorven/bad-apple-earth">Code <span class="vh">of Bad Apple Earth</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Nov 2026</dd><dt>Type</dt><dd>Small things</dd><dt>Stack</dt><dd>Python, OpenCL, ffmpeg</dd></dl></div>
+  </div>
+</details>
+<details class="item" id="binary-clock" data-group="small">
+  <summary>
+    <span class="no">18</span>
+    <span class="nm d">Binary Clock</span>
+    <span class="ln">A clock in binary-coded decimal: one column of lights per digit.</span>
+    <span class="mo cap">Nov 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><div class="acts"><a class="pill lime" href="https://hjorven.github.io/binaeruhr/">Open <span class="vh">Binary Clock</span><em aria-hidden="true">&nearr;</em></a><a class="pill line" href="https://github.com/hjorven/binaeruhr">Code <span class="vh">of Binary Clock</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Nov 2026</dd><dt>Type</dt><dd>Small things</dd><dt>Stack</dt><dd>HTML, JavaScript</dd><dt>Language</dt><dd>Interface in German</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Binary Clock"><code>git clone https://github.com/hjorven/binaeruhr.git
+cd binaeruhr
+python3 -m http.server 8000</code></pre></div></div>
+  </div>
+</details>
+<details class="item" id="du-bleibst" data-group="small">
+  <summary>
+    <span class="no">19</span>
+    <span class="nm d"><span lang="de">Du bleibst</span></span>
+    <span class="ln">Fills the screen with the words “Du bleibst” (“you stay”), scrolling left and right.</span>
+    <span class="mo cap">Oct 2026</span>
+    <span class="tg" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="txt"><div class="acts"><a class="pill lime" href="https://hjorven.github.io/Du-bleibst/">Open <span class="vh">Du bleibst</span><em aria-hidden="true">&nearr;</em></a><a class="pill line" href="https://github.com/hjorven/Du-bleibst">Code <span class="vh">of Du bleibst</span><em aria-hidden="true">&nearr;</em></a></div></div>
+    <div class="side"><dl class="spec"><dt>Started</dt><dd>Oct 2026</dd><dt>Type</dt><dd>Small things</dd><dt>Stack</dt><dd>HTML, JavaScript</dd></dl><div class="run"><div class="run-h"><span class="cap">Run it yourself</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0" aria-label="Commands for Du bleibst"><code>git clone https://github.com/hjorven/Du-bleibst.git
+cd Du-bleibst
+python3 -m http.server 8000</code></pre></div></div>
+  </div>
+</details>
+  </div>
 </section>
 
-<section class="sec" id="build">
-  <div class="hd">
-    <h2 class="d rv">What I build<span class="s">four kinds of things</span></h2>
+<section class="timeline" id="timeline" aria-labelledby="tl-h">
+  <div class="head">
+    <h2 class="d" id="tl-h">When I started each one</h2>
+    <p class="cap">By the month of my first commit in each repository.</p>
   </div>
-  <ul class="tiles" id="tiles"></ul>
+  <div class="months"><div class="col"><h3 class="cap">May <span>2026</span></h3><span class="n d">2</span><ol><li><a href="#soundtrail">Soundtrail</a></li><li><a href="#listening-android">Listening Stats for Android</a></li></ol></div><div class="col empty"><h3 class="cap">Jun <span>2026</span></h3><span class="n d">0</span><p class="none" aria-hidden="true">&ndash;</p></div><div class="col"><h3 class="cap">Jul <span>2026</span></h3><span class="n d">1</span><ol><li><a href="#plattenspieler"><span lang="de">Plattenspieler</span></a></li></ol></div><div class="col empty"><h3 class="cap">Aug <span>2026</span></h3><span class="n d">0</span><p class="none" aria-hidden="true">&ndash;</p></div><div class="col empty"><h3 class="cap">Sep <span>2026</span></h3><span class="n d">0</span><p class="none" aria-hidden="true">&ndash;</p></div><div class="col"><h3 class="cap">Oct <span>2026</span></h3><span class="n d">6</span><ol><li><a href="#poly-battle">Poly Battle</a></li><li><a href="#automation">Automation</a></li><li><a href="#satis-fpv">Satis-FPV</a></li><li><a href="#satisfactory">Satisfactory Server</a></li><li><a href="#rssi">RSSI-Locator</a></li><li><a href="#du-bleibst"><span lang="de">Du bleibst</span></a></li></ol></div><div class="col"><h3 class="cap">Nov <span>2026</span></h3><span class="n d">10</span><ol><li><a href="#hafenmeister"><span lang="de">Hafenmeister</span></a></li><li><a href="#warfront">Warfront</a></li><li><a href="#frostlinie"><span lang="de">Frostlinie</span></a></li><li><a href="#gridscape">Gridscape</a></li><li><a href="#dither">Dither Workshop</a></li><li><a href="#schulcloud">Schul-Cloud Downloader</a></li><li><a href="#wallpapers">Wallpapers</a></li><li><a href="#fahrtenbuch"><span lang="de">Fahrtenbuch</span></a></li><li><a href="#bad-apple">Bad Apple Earth</a></li><li><a href="#binary-clock">Binary Clock</a></li></ol></div><div class="col empty"><h3 class="cap">Dec <span>2026</span></h3><span class="n d">0</span><p class="none" aria-hidden="true">&ndash;</p></div></div>
 </section>
 
-<section class="sec" id="faq">
-  <div class="hd">
-    <h2 class="d rv">Questions<span class="s">asked more than once</span></h2>
-    <a class="pill line" href="https://github.com/hjorven">Profile on GitHub <em>&#8599;</em></a>
+<section class="stack" id="stack" aria-labelledby="st-h">
+  <div class="head">
+    <h2 class="d" id="st-h">What they're made of</h2>
+    <p class="cap">Tools and languages used in at least two projects, counted from the list above.</p>
   </div>
-  <div class="faq">
-    <details>
-      <summary>Can I try the projects right away?</summary>
-      <p>Poly Battle, the Binary Clock, Du bleibst, the Dither Workshop and the wallpapers run on GitHub Pages. Open the link and you are in, no account and no install.</p>
-    </details>
-    <details>
-      <summary>Does Poly Battle work on phones and iPads?</summary>
-      <p>Yes, it runs on PC, tablet and phone. After your first visit a service worker lets it work offline too.</p>
-    </details>
-    <details>
-      <summary>How do I install the iPhone app without a Mac?</summary>
-      <p>Through SideStore with a free Apple ID. The source address is in the index under Satisfactory Server App.</p>
-    </details>
-    <details>
-      <summary>Can I report bugs or contribute?</summary>
-      <p>Yes, please, through the issues of each repository. Poly Battle has its own issue templates and a contributing guide.</p>
-    </details>
-  </div>
+  <ul><li><span class="k">JavaScript</span><span class="b b100" aria-hidden="true"></span><span class="v d">9</span><span class="u cap">Poly Battle, Hafenmeister, Warfront, Frostlinie, Gridscape, Dither Workshop, Schul-Cloud Downloader, Binary Clock, Du bleibst</span></li><li><span class="k">Three.js</span><span class="b b40" aria-hidden="true"></span><span class="v d">4</span><span class="u cap">Poly Battle, Hafenmeister, Automation, Gridscape</span></li><li><span class="k">Python</span><span class="b b40" aria-hidden="true"></span><span class="v d">4</span><span class="u cap">Schul-Cloud Downloader, Wallpapers, RSSI-Locator, Bad Apple Earth</span></li><li><span class="k">Canvas 2D</span><span class="b b30" aria-hidden="true"></span><span class="v d">3</span><span class="u cap">Warfront, Frostlinie, Dither Workshop</span></li><li><span class="k">TypeScript</span><span class="b b30" aria-hidden="true"></span><span class="v d">3</span><span class="u cap">Automation, Soundtrail, Plattenspieler</span></li><li><span class="k">C++</span><span class="b b20" aria-hidden="true"></span><span class="v d">2</span><span class="u cap">Satis-FPV, Fahrtenbuch</span></li><li><span class="k">React</span><span class="b b20" aria-hidden="true"></span><span class="v d">2</span><span class="u cap">Soundtrail, Plattenspieler</span></li><li><span class="k">Swift</span><span class="b b20" aria-hidden="true"></span><span class="v d">2</span><span class="u cap">Fahrtenbuch, Satisfactory Server</span></li><li><span class="k">Kotlin</span><span class="b b20" aria-hidden="true"></span><span class="v d">2</span><span class="u cap">Fahrtenbuch, Listening Stats for Android</span></li><li><span class="k">HTML</span><span class="b b20" aria-hidden="true"></span><span class="v d">2</span><span class="u cap">Binary Clock, Du bleibst</span></li></ul>
 </section>
 
-<section class="contact" id="contact">
-  <svg class="sig" id="sigFoot" viewBox="-22 -765 2734 910" aria-hidden="true"><path d="M643 -715C638 -710 627 -708 614 -687C601 -666 586 -634 567 -586C548 -538 524 -464 501 -400C478 -336 457 -262 428 -200C399 -138 370 -85 340 -50C310 -15 278 0 245 -5C212 -10 181 -32 160 -70C139 -108 126 -162 127 -220C128 -278 142 -337 168 -390C194 -443 232 -490 281 -520C330 -550 390 -563 452 -558C514 -553 577 -530 635 -492C693 -454 746 -402 789 -338C832 -274 865 -198 887 -119C909 -40 920 42 918 121C916 200 901 275 875 342C849 409 812 468 764 514C716 560 657 594 588 613C519 632 440 637 354 625C268 613 175 584 80 536"/></svg>
+<section class="contact" id="contact" aria-labelledby="ct-h">
+  <svg class="sig" id="sigFoot" viewBox="-22 -765 2734 910" aria-hidden="true"><path d="M643 -715C638 -710 627 -708 614 -687C601 -666 586 -634 567 -586C548 -538 524 -464 501 -400C478 -336 457 -262 428 -202C399 -142 356 -80 328 -41C300 -1 288 12 258 35C228 57 179 88 145 94C111 101 73 90 54 72C34 55 24 21 28 -9C33 -40 51 -71 82 -110C113 -149 176 -211 214 -243C252 -275 273 -283 309 -302C345 -321 391 -342 428 -356C465 -370 496 -376 529 -384C562 -392 608 -400 624 -403"/><path d="M268 -438C260 -444 226 -454 217 -476C208 -498 203 -541 211 -567C219 -593 234 -615 265 -633C296 -651 354 -666 397 -674C440 -682 483 -685 523 -684C563 -683 609 -674 636 -668C663 -662 676 -650 684 -646"/><path d="M882 -337C873 -342 850 -369 829 -365C808 -361 778 -337 753 -315C728 -293 699 -259 681 -233C663 -207 654 -187 646 -161C638 -135 621 -101 630 -76C639 -50 673 -15 700 -9C726 -4 760 -24 788 -41C816 -58 848 -82 870 -110C892 -138 908 -185 917 -208C926 -231 924 -233 926 -246C928 -259 929 -278 926 -284C923 -290 903 -281 907 -284C911 -287 934 -301 949 -300C964 -299 981 -300 997 -280C1013 -260 1038 -199 1046 -183"/><path d="M1046 -183C1058 -200 1082 -240 1113 -287C1144 -334 1230 -446 1232 -463C1234 -480 1143 -407 1125 -391C1107 -375 1123 -371 1125 -365C1127 -359 1103 -358 1138 -356C1173 -354 1322 -377 1336 -353C1350 -329 1252 -256 1223 -214C1194 -172 1168 -133 1160 -101C1152 -69 1158 -34 1176 -22C1193 -10 1231 -10 1264 -28C1297 -47 1349 -106 1374 -132C1399 -158 1408 -174 1415 -183"/><path d="M1416 -183C1430 -198 1486 -252 1504 -274C1521 -296 1517 -302 1520 -312C1522 -322 1523 -330 1516 -337C1510 -344 1493 -353 1482 -356C1470 -359 1453 -356 1447 -356"/><path d="M1488 -334C1486 -307 1482 -211 1475 -170C1469 -129 1452 -112 1447 -85C1442 -58 1426 7 1447 -9C1468 -26 1536 -138 1573 -186C1610 -234 1639 -266 1671 -299C1703 -332 1735 -359 1765 -381C1795 -403 1828 -426 1850 -432C1872 -438 1887 -421 1894 -419"/><path d="M1834 -170C1848 -177 1891 -198 1916 -211C1941 -224 1968 -233 1985 -249C2002 -265 2016 -289 2020 -306C2024 -323 2019 -342 2007 -350C1995 -358 1977 -366 1948 -356C1919 -346 1858 -304 1831 -287C1804 -270 1800 -268 1784 -252C1768 -236 1747 -211 1733 -192C1720 -173 1708 -156 1702 -139C1696 -122 1693 -104 1696 -88C1698 -72 1700 -57 1718 -44C1735 -31 1763 -9 1800 -9C1836 -9 1908 -32 1938 -44C1968 -56 1964 -67 1982 -82C2000 -97 2028 -118 2045 -135C2062 -152 2077 -175 2083 -183"/><path d="M2262 -328C2244 -278 2149 -49 2155 -25C2161 -2 2259 -144 2297 -186C2335 -228 2360 -258 2385 -280C2410 -302 2430 -308 2448 -318C2466 -328 2485 -338 2495 -337C2505 -336 2516 -336 2508 -312C2500 -288 2462 -230 2445 -195C2428 -160 2410 -126 2404 -101C2398 -76 2401 -61 2407 -47C2413 -33 2426 -19 2442 -16C2458 -12 2481 -16 2501 -25C2521 -34 2543 -52 2564 -69C2585 -87 2611 -113 2627 -132C2643 -151 2656 -174 2662 -183"/></svg>
   <div class="grid">
     <div>
-      <h2 class="d">Say <span class="s">hi</span></h2>
-      <p>Found a bug, or want a round of Poly Battle online? Write me. The short version of all this is on jorven.de.</p>
+      <h2 class="d" id="ct-h">Say hi</h2>
+      <p>Found a bug, or want to know how something works? Write to me or open an issue in the repository.</p>
     </div>
     <div class="acts">
-      <a class="pill lime" href="mailto:jorven@toern.org">E-mail <em>&#8599;</em></a>
-      <a class="pill lime" href="https://github.com/hjorven">GitHub <em>&#8599;</em></a>
-      <a class="pill line" href="https://jorven.de/">jorven.de <em>&#8599;</em></a>
+      <a class="pill ink" href="mailto:jorven@toern.org">jorven@toern.org</a>
+      <a class="pill line" href="https://github.com/hjorven">GitHub <em aria-hidden="true">&nearr;</em></a>
+      <a class="pill line" href="https://jorven.de/">jorven.de <em aria-hidden="true">&nearr;</em></a>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <span>Jorven, Berlin, 2026</span>
-  <nav><a href="https://hjorven.github.io/wallpapers/">Wallpapers</a><a href="https://jorven.de/impressum/">Imprint</a><a href="https://jorven.de/datenschutz/">Privacy</a><a href="#top">Back to top</a></nav>
+  <span>Jorven, Berlin</span>
+  <nav aria-label="Legal"><a href="https://jorven.de/datenschutz/" lang="de">Datenschutz</a><a href="https://github.com/hjorven/hjorven.github.io">Source of this page</a></nav>
 </footer>
-
-<script src="js/site.js" defer></script>
+<script src="/assets/js/site.js?v=c176d1fe1d"></script>
 </body>
 </html>

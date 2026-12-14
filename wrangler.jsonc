@@ -1,0 +1,22 @@
+// Cloudflare Worker for portfolio.jorven.de: static files only, no code.
+// The build trigger runs `python3 build-dist.py` and then `npx wrangler deploy` on every push to main.
+{
+  "name": "jorven-portfolio",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "portfolio.jorven.de", "custom_domain": true }
+  ],
+  // only the custom domain, no *.workers.dev copy and no preview URLs
+  "workers_dev": false,
+  "preview_urls": false,
+  // no request logs: the site needs none, and the privacy notice on jorven.de says there are none
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false }
+  }
+}
