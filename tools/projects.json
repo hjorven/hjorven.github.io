@@ -56,6 +56,72 @@
    "run": "git clone https://github.com/hjorven/hafenmeister.git\ncd hafenmeister\npython3 -m http.server 8000 -d web"
   },
   {
+   "id": "nightgrid",
+   "name": "Nightgrid",
+   "group": "games",
+   "started": "2026-12",
+   "line": "An idle game about lighting up a dark land, one hut at a time.",
+   "about": "Crank a dynamo, connect a hut, a hamlet, villages and cities, and keep supply and demand in balance through the day, the evening peak and the night. Five lands, each with one new mechanic, and a world grid on a globe at the end. English and German, works offline.",
+   "hard": "The numbers come from Python simulations of the economy. The TypeScript core is a port of them, and parity tests replay their traces against it, so the game cannot drift from the balance that was tested. The map is drawn by a small WebGL 2 renderer: a painted tone map, a light field and a 4 × 4 ordered dither, with a Canvas 2D fallback.",
+   "stack": [
+    "TypeScript",
+    "WebGL 2",
+    "Python"
+   ],
+   "play": "https://nightgrid.jorven.de/",
+   "code": "https://github.com/hjorven/nightgrid",
+   "run": "git clone https://github.com/hjorven/nightgrid.git\ncd nightgrid\nnpm ci\nnpm run dev"
+  },
+  {
+   "id": "keel-and-plank",
+   "name": "Keel & Plank",
+   "group": "games",
+   "started": "2026-12",
+   "line": "An idle shipyard game in a copper-engraving style.",
+   "about": "Start on a beach with a dinghy, lay planks by hand, hire shipwrights, run a timber chain, launch larger ships and send them on trade routes. English and German, desktop, tablet and phone.",
+   "hard": "Every hull is generated: keel, frames and then plank after plank in build order, drawn as instances, so you watch the ship grow. A custom shader turns the Three.js scene into a copper engraving.",
+   "stack": [
+    "TypeScript",
+    "Three.js"
+   ],
+   "play": "https://keelandplank.jorven.de/",
+   "code": "https://github.com/hjorven/werft",
+   "run": "git clone https://github.com/hjorven/werft.git\ncd werft\nnpm ci\nnpm run dev"
+  },
+  {
+   "id": "solar-sails",
+   "name": "Solar Sails",
+   "group": "games",
+   "started": "2026-12",
+   "line": "An idle game about wrapping a star in solar sails.",
+   "about": "You start with a single 1 W solar cell on a small satellite and end by catching the light of a whole sun. Each phase zooms the camera out by an order of magnitude, from satellite to Mercury orbit. Seven stars, each with one new rule, then an endless mode.",
+   "hard": "Time away from the game is replayed, not estimated: the core recomputes the absence in one-second steps, runs the automation every ten seconds and spreads the work over slices of a few milliseconds per frame, so the page never freezes. The 3D scene is rendered as a 1-bit dither in two tones and one accent colour per star.",
+   "stack": [
+    "TypeScript",
+    "Three.js"
+   ],
+   "play": "https://solar.jorven.de/",
+   "code": "https://github.com/hjorven/solar-game",
+   "run": "git clone https://github.com/hjorven/solar-game.git\ncd solar-game\nnpm ci\nnpm run dev"
+  },
+  {
+   "id": "waterbearer",
+   "name": "Waterbearer",
+   "group": "games",
+   "started": "2026-12",
+   "line": "A calm idle game: from carrying buckets to building an aqueduct.",
+   "about": "Crank the well, carry the first buckets yourself, hire water carriers, dig channels, raise arches and bring a whole town its water. English and German, installable as an app and playable offline.",
+   "hard": "The economy was written as a Python simulation first. A parity test replays a reference bot against the simulation's output, so any change to a price or rate fails until both agree. The engraved world is painted in a Web Worker, off the main thread.",
+   "stack": [
+    "TypeScript",
+    "Canvas 2D",
+    "Python"
+   ],
+   "play": "https://waterbearer.jorven.de/",
+   "code": "https://github.com/hjorven/waterbearer",
+   "run": "git clone https://github.com/hjorven/waterbearer.git\ncd waterbearer\nnpm ci\nnpm run dev"
+  },
+  {
    "id": "frostlinie",
    "name": "Frostlinie",
    "de": true,
