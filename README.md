@@ -6,7 +6,7 @@ The public projects on [hjorven](https://github.com/hjorven)'s GitHub in one lis
 
 ## What's on the page
 
-- An index of 21 projects in four groups (games, web tools, apps and hardware, small things). Each row opens to show a description, the hard part, the stack, a Play and a Code link, and the commands to run it with a copy button.
+- An index of 18 projects in four groups (games, web tools, apps and hardware, small things). Each row opens to show a description, the hard part, the stack, a Play and a Code link, and the commands to run it with a copy button.
 - A filter by group, a timeline by the month of each repository's first commit, and a count of the tools and languages used in at least two projects.
 - Contour lines in the hero (drawn once, never animated) and the hand-drawn signature from jorven.de.
 - No frameworks, no trackers, no inline scripts or styles. Fonts are self-hosted. Without JavaScript every row still opens; only the filter and the copy buttons need it.
